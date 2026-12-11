@@ -103,7 +103,7 @@
             <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight truncate">OT CEU &amp; PDU Tracker</h1>
             <span id="sync-badge" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span id="sync-status-text">Syncing...</span>
+              <span id="sync-status-text">Local Mode</span>
             </span>
           </div>
           <p class="text-xs text-slate-500 truncate">Sadie Knowlan, OTR/L &bull; MN Lic #107141 &bull; NBCOT #489561</p>
@@ -111,26 +111,44 @@
       </div>
 
       <!-- Desktop Navigation Tabs -->
-      <nav class="hidden md:flex items-center bg-slate-100/90 p-1 rounded-xl border border-slate-200/70" aria-label="Primary">
-        <button data-tab="dashboard" class="nav-tab-desktop px-4 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 bg-white text-teal-700 shadow-xs">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+      <nav class="hidden md:flex items-center bg-slate-100/90 p-1 rounded-xl border border-slate-200/70" aria-label="Main Navigation">
+        <button data-tab="dashboard" class="nav-tab-desktop px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-teal-800 shadow-2xs transition-all">
           Dashboard
         </button>
-        <button data-tab="log-course" class="nav-tab-desktop px-4 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 text-slate-600 hover:text-slate-900">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
-          Log Course &amp; Docs
+        <button data-tab="log-course" class="nav-tab-desktop px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+          + Log Course &amp; Docs
         </button>
       </nav>
 
-      <!-- Utility Actions: CSV Export & Firebase PWA Deploy Drawer -->
+      <!-- Utility Actions: Auth Sign In/Out, CSV Export & GitHub Pages / PWA Deploy Drawer -->
       <div class="flex items-center gap-2 shrink-0">
+        <!-- Google Auth Sign In / Sign Out Controls -->
+        <button id="btn-google-signin" title="Sign in with Google (sadie.knowlan@gmail.com)" class="px-3 py-2 rounded-xl border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-900 text-xs font-bold flex items-center gap-1.5 transition-colors shadow-2xs">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+            <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.05 21.2 7.24 24 12 24Z"/>
+            <path fill="#FBBC05" d="M5.02 14.03c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.17H1.01C.37 7.45 0 8.88 0 10.39s.37 2.94 1.01 4.22l4.01-3.14Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.01 6.83l4.01 3.14c.98-2.95 3.73-5.22 6.98-5.22Z"/>
+          </svg>
+          <span>Sign In</span>
+        </button>
+
+        <div id="user-signed-in-pill" class="hidden items-center gap-2 pl-2 pr-1.5 py-1 rounded-xl bg-emerald-50 border border-emerald-200">
+          <img id="user-avatar-img" src="" alt="Sadie" class="hidden w-6 h-6 rounded-full object-cover border border-emerald-300" />
+          <span id="user-initials-badge" class="w-6 h-6 rounded-full bg-teal-700 text-white text-[10px] font-bold flex items-center justify-center">SK</span>
+          <span class="hidden lg:inline text-[11px] font-semibold text-emerald-900">sadie.knowlan@gmail.com</span>
+          <button id="btn-google-signout" title="Sign Out" class="px-2 py-1 rounded-lg bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 text-[11px] font-semibold transition-colors">
+            Sign Out
+          </button>
+        </div>
+
         <button id="btn-export-csv" title="Export MN Board Audit CSV" class="p-2 sm:px-3 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-2xs">
           <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
           <span class="hidden sm:inline">Audit CSV</span>
         </button>
-        <button id="btn-open-deploy" title="Install PWA & Firebase Hosting Guide" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-xs">
+        <button id="btn-open-deploy" title="Install PWA & GitHub Pages / Firebase Guide" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-xs">
           <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" /></svg>
-          <span>Install / Deploy</span>
+          <span class="hidden sm:inline">Install / Deploy</span>
         </button>
       </div>
     </div>
@@ -701,16 +719,16 @@
   </nav>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 1: DOCUMENT AUDIT PREVIEW & ATTACHMENT DRAWER                   -->
+  <!-- MODAL 1: AUDIT DOCUMENT & DRIVE REFERENCE VIEWER                      -->
   <!-- ===================================================================== -->
   <div id="doc-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-        <div class="min-w-0 pr-2">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Audit Evidence Folder</span>
-          <h3 id="doc-modal-title" class="text-base font-bold text-slate-900 truncate">Course Documentation</h3>
+      <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-teal-700">Audit Documentation Folder</span>
+          <h3 id="doc-modal-title" class="text-sm font-bold text-slate-900 truncate">Course Title</h3>
         </div>
-        <button id="btn-close-doc-modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+        <button id="btn-close-doc-modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
@@ -718,42 +736,41 @@
       <div class="p-5 space-y-4 max-h-[70vh] overflow-y-auto">
         <div id="doc-modal-list" class="space-y-2.5"></div>
 
-        <!-- Quick Attach File to Existing Course -->
-        <div class="pt-3 border-t border-slate-100">
-          <p class="text-xs font-bold text-slate-700 mb-2">Attach Additional Audit Proof</p>
+        <div class="pt-3 border-t border-slate-100 space-y-2">
+          <p class="text-xs font-semibold text-slate-700">Quick-Attach Additional Proof or Receipt</p>
           <div class="flex flex-col sm:flex-row gap-2">
-            <select id="quick-doc-type" class="px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50">
+            <select id="quick-doc-type" class="px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white">
               <option value="Certificate">Certificate</option>
-              <option value="Resource">Class Resource</option>
-              <option value="Receipt">Receipt</option>
+              <option value="Resource">Class Resource / Slides</option>
+              <option value="Receipt">Payment Receipt</option>
             </select>
-            <label class="flex-1 px-3 py-2 rounded-xl border border-dashed border-teal-400 bg-teal-50/50 hover:bg-teal-50 text-teal-800 text-xs font-semibold text-center cursor-pointer">
-              <span>+ Choose Local File</span>
+            <label class="flex-1 px-3 py-2 rounded-xl border border-dashed border-teal-400 bg-teal-50/50 hover:bg-teal-50 text-teal-800 text-xs font-semibold text-center cursor-pointer transition-colors">
+              <span>+ Choose File from Phone / PC</span>
               <input id="quick-doc-file" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" class="hidden" />
             </label>
           </div>
         </div>
       </div>
 
-      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
-        <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-teal-700 hover:underline flex items-center gap-1">
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+        <a href="https://drive.google.com/drive/folders/1o7Of3qE2WpbTJXG1XL-X0dMnxENU0S3R" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-teal-700 hover:underline flex items-center gap-1">
           <span>Open Google Drive CEU Folder</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>
         </a>
-        <button id="btn-done-doc-modal" class="px-4 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-semibold">Done</button>
+        <button id="btn-done-doc-modal" class="px-4 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">Done</button>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 2: PWA INSTALL & FIREBASE HOSTING DEPLOYMENT GUIDE              -->
+  <!-- MODAL 2: PWA INSTALL & GITHUB PAGES + FIREBASE GOOGLE AUTH GUIDE      -->
   <!-- ===================================================================== -->
   <div id="deploy-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-teal-400">Mobile PWA &amp; Cloud Setup</span>
-          <h3 class="text-lg font-bold">Install on Phone &amp; Deploy to Firebase Hosting</h3>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-teal-400">GitHub Pages + Firebase Google Auth</span>
+          <h3 class="text-lg font-bold">Mobile PWA Install &amp; Cloud Sync Setup</h3>
         </div>
         <button id="btn-close-deploy" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
@@ -776,45 +793,41 @@
           </button>
         </div>
 
-        <!-- Step 2: Firebase CLI Deployment Commands -->
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <h4 class="font-bold text-slate-900 flex items-center gap-2">
-              <span class="w-5 h-5 rounded-full bg-slate-800 text-white text-xs flex items-center justify-center">2</span>
-              Deploy to Firebase Hosting + Firestore (5-Minute Setup)
-            </h4>
-            <button id="btn-copy-cli" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
-              Copy Commands
-            </button>
-          </div>
-          <p class="text-xs text-slate-500">Save this HTML file as <code class="bg-slate-100 px-1 py-0.5 rounded">public/index.html</code> in a new folder and run:</p>
-          <pre id="firebase-cli-snippet" class="bg-slate-900 text-teal-300 p-3.5 rounded-xl text-xs overflow-x-auto font-mono leading-relaxed">npm install -g firebase-tools
-firebase login
-firebase init hosting firestore storage
-# Choose existing or new Firebase project, set public directory to "public"
-# Configure as single-page app: Yes
-firebase deploy</pre>
+        <!-- Step 2: GitHub Pages + Firebase Google Auth Checklist -->
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2.5">
+          <h4 class="font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-slate-800 text-white text-xs flex items-center justify-center">2</span>
+            GitHub Pages &amp; Firebase Google Sign-In Checklist
+          </h4>
+          <ol class="text-xs text-slate-700 space-y-1.5 pl-7 list-decimal">
+            <li><strong>GitHub Pages:</strong> Upload <code class="bg-white px-1 py-0.5 rounded border border-slate-200">index.html</code> to the root of your repository and enable <strong>Settings &rarr; Pages &rarr; Deploy from branch (<code class="bg-white px-1 rounded">main</code> / <code class="bg-white px-1 rounded">/root</code>)</strong>.</li>
+            <li><strong>Enable Google Provider:</strong> In Firebase Console (<code class="bg-white px-1 rounded">sadie-ot-ceu-tracker</code>) &rarr; <strong>Authentication &rarr; Sign-in method</strong>, enable <strong>Google</strong>.</li>
+            <li><strong>Authorize GitHub Domain:</strong> In Firebase Console &rarr; <strong>Authentication &rarr; Settings &rarr; Authorized domains</strong>, add <code class="bg-white px-1 rounded">&lt;username&gt;.github.io</code> so popup sign-in succeeds.</li>
+            <li><strong>Sign In on Phone &amp; Laptop:</strong> Tap <strong>Sign In</strong> in the header with <code class="bg-white px-1 rounded">sadie.knowlan@gmail.com</code> to sync Firestore across all devices.</li>
+          </ol>
         </div>
 
-        <!-- Step 3: Firebase Config Template -->
+        <!-- Step 3: Locked Firestore Security Rules -->
         <div class="space-y-2">
           <div class="flex items-center justify-between">
             <h4 class="font-bold text-slate-900 flex items-center gap-2">
               <span class="w-5 h-5 rounded-full bg-slate-800 text-white text-xs flex items-center justify-center">3</span>
-              Your Firebase Web App Config Snippet
+              Firestore Security Rules (Locked to sadie.knowlan@gmail.com)
             </h4>
-            <button id="btn-copy-config" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
-              Copy Config
+            <button id="btn-copy-rules" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+              Copy Rules
             </button>
           </div>
-          <pre id="firebase-config-snippet" class="bg-slate-100 text-slate-800 p-3.5 rounded-xl text-xs overflow-x-auto font-mono border border-slate-200">const firebaseConfig = {
-  apiKey: "YOUR_FIREBASE_API_KEY",
-  authDomain: "sadie-ot-ceu-tracker.firebaseapp.com",
-  projectId: "sadie-ot-ceu-tracker",
-  storageBucket: "sadie-ot-ceu-tracker.firebasestorage.app",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
-};</pre>
+          <pre id="firebase-rules-snippet" class="bg-slate-900 text-teal-300 p-3.5 rounded-xl text-xs overflow-x-auto font-mono leading-relaxed">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /artifacts/{appId}/users/{userId}/{document=**} {
+      allow read, write: if request.auth != null
+                        &amp;&amp; request.auth.uid == userId
+                        &amp;&amp; request.auth.token.email == "sadie.knowlan@gmail.com";
+    }
+  }
+}</pre>
         </div>
 
         <!-- Reset Demo Data Option -->
@@ -850,7 +863,7 @@ firebase deploy</pre>
   <!-- ===================================================================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // -----------------------------------------------------------------------
@@ -891,237 +904,142 @@ firebase deploy</pre>
     });
 
     // -----------------------------------------------------------------------
-    // 2. Sadie Knowlan's Exact Pre-Populated Historical Courses (20 Entries)
-    //    MN 24-26 total = 1.0 + 2.0 + 2.0 + 2.0 + 12.0 + 2.0 + 3.0 = 24.0 hrs (2.4 CEUs)
-    //    MN 26-28 total = 0.0 hrs (0.0 CEUs) — Active Cycle (Dec 1, 2026 – Nov 30, 2028)
-    //    NBCOT 23-27 total = 1.25+2+1+2+2+1+6+1.5+1+6+1+2+1+2+2+0.5+2+12 = 37.25 PDUs
+    // 2. Seed Dataset Extracted from Sadie's Sheet & Drive Folder
     // -----------------------------------------------------------------------
     const INITIAL_COURSES = [
       {
         id: "course-01",
-        title: "Normal Development of the Hand and Upper Extremity",
-        provider: "MedBridge",
-        startDate: "2023-10-24",
-        endDate: "2024-02-20",
+        title: "The Autistic Brain",
+        provider: "Summit Professional Education",
+        startDate: "2026-11-16",
+        endDate: "2026-11-17",
         format: "Online/Pre-Recorded",
         category: "OT Service Delivery / Direct Practice",
-        hours: 1.25,
-        ceu: 0.125,
-        pdu: 1.25,
-        cycles: ["NBCOT 23-27"],
+        hours: 3.0,
+        ceu: 0.3,
+        pdu: 3.0,
+        cycles: ["MN 24-26", "NBCOT 23-27"],
         funding: "Personal Funding",
-        instructor: "MedBridge Faculty",
+        instructor: "Colleen Williams, PT",
         docs: [
-          { type: "Certificate", name: "Normal Development of the Hand and Upper Extremity - 1.25 Contact Hours.pdf", source: "Google Drive" }
+          { type: "Certificate", name: "The Autistic Brain.pdf (SummitOrder3619517)", source: "Google Drive • CEU Certificates" },
+          { type: "Resource", name: "The Autistic Brain.pdf (7671_CAUBCW Manual)", source: "Google Drive • CEU Resources" },
+          { type: "Receipt", name: "Summit Receipt.pdf ($189.99 All Access)", source: "Google Drive • CEU Receipts" }
         ]
       },
       {
         id: "course-02",
-        title: "From Meltdowns to an Occupation-Centered Approach for Self-Regulation and Management",
-        provider: "OccupationalTherapy.com",
-        startDate: "2024-05-29",
-        endDate: "2024-05-29",
+        title: "Sensory Integration and Childhood Trauma",
+        provider: "Summit Professional Education",
+        startDate: "2026-11-05",
+        endDate: "2026-11-10",
         format: "Online/Pre-Recorded",
         category: "OT Service Delivery / Direct Practice",
         hours: 2.0,
         ceu: 0.2,
         pdu: 2.0,
-        cycles: ["NBCOT 23-27"],
+        cycles: ["MN 24-26", "NBCOT 23-27"],
         funding: "Personal Funding",
-        instructor: "OccupationalTherapy.com Presenter",
+        instructor: "Paula Simpson, OTR/L, MHA, ASDCS",
         docs: [
-          { type: "Certificate", name: "From Meltdowns to an Occupation Centered Approach for Self-Regulation and Management.pdf", source: "Google Drive" },
-          { type: "Resource", name: "From Meltdowns To An Occupation-Centered Approach For Self-Regulation And Management.pdf", source: "Google Drive" }
+          { type: "Certificate", name: "Sensory Integration and Childhood Trauma.pdf (SummitOrder3619518)", source: "Google Drive • CEU Certificates" },
+          { type: "Resource", name: "Sensory Integration and Childhood Trauma.pdf (7493_CSITPS Manual)", source: "Google Drive • CEU Resources" }
         ]
       },
       {
         id: "course-03",
-        title: "The Effects of Screen-Time: Recommendations and Alternatives",
-        provider: "Summit Professional Education",
-        startDate: "2024-06-19",
-        endDate: "2024-06-19",
-        format: "Online/Pre-Recorded",
+        title: "11th Annual Minnesota School-Based OT/PT Institute",
+        provider: "MN School-Based OT/PT Institute",
+        startDate: "2026-11-02",
+        endDate: "2026-11-03",
+        format: "Live/In-Person",
         category: "OT Service Delivery / Direct Practice",
-        hours: 1.0,
-        ceu: 0.1,
-        pdu: 1.0,
-        cycles: ["NBCOT 23-27"],
-        funding: "Personal Funding",
-        instructor: "Summit Faculty",
+        hours: 12.0,
+        ceu: 1.2,
+        pdu: 12.0,
+        cycles: ["MN 24-26", "NBCOT 23-27"],
+        funding: "School Funding - Reimbursed",
+        instructor: "Bridgette Nicholson, OTR/L; Peter Ladner, MD; Kaley Czech, OTD, OTR/L",
         docs: [
-          { type: "Certificate", name: "The effects of screen time.pdf", source: "Google Drive" }
+          { type: "Certificate", name: "2026 MN OT PT Institute CEU Certificate.docx", source: "Google Drive • CEU Certificates" },
+          { type: "Resource", name: "From Diagnosis to Daily Life Down Syndrome Clinical Essentials.pdf", source: "Google Drive • CEU Resources" },
+          { type: "Resource", name: "Universal Sensory Rooms in Schools.pdf", source: "Google Drive • CEU Resources" },
+          { type: "Resource", name: "Building Independence with Assistive Technology (BUILDI~1.PDF)", source: "Google Drive • CEU Resources" }
         ]
       },
       {
         id: "course-04",
-        title: "Solving the Handwriting Puzzle",
+        title: "Children with Challenging Behaviors",
         provider: "Summit Professional Education",
-        startDate: "2024-06-26",
-        endDate: "2024-06-26",
+        startDate: "2026-10-28",
+        endDate: "2026-10-29",
         format: "Online/Pre-Recorded",
         category: "OT Service Delivery / Direct Practice",
         hours: 2.0,
         ceu: 0.2,
         pdu: 2.0,
-        cycles: ["NBCOT 23-27"],
+        cycles: ["MN 24-26", "NBCOT 23-27"],
         funding: "Personal Funding",
-        instructor: "Summit Faculty",
+        instructor: "Tara Warwick, OTD, MS, OTR/L",
         docs: [
-          { type: "Certificate", name: "Solving the Handwriting Puzzle.pdf", source: "Google Drive" },
-          { type: "Resource", name: "Solving the Handwriting Puzzle.pdf", source: "Google Drive" }
+          { type: "Certificate", name: "Children with Challenging Behaviors.pdf (AOTA ID #11249)", source: "Google Drive • CEU Certificates" }
         ]
       },
       {
         id: "course-05",
-        title: "Interventions to Support Successful Mealtime",
+        title: "Mini Practice Quiz: Pediatrics/Schools",
+        provider: "NBCOT",
+        startDate: "2026-10-13",
+        endDate: "2026-10-13",
+        format: "Online/Pre-Recorded",
+        category: "OT Service Delivery / Direct Practice",
+        hours: 0.5,
+        ceu: 0.05,
+        pdu: 0.5,
+        cycles: ["NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "NBCOT Navigator Assessment",
+        docs: []
+      },
+      {
+        id: "course-06",
+        title: "Pediatric Behavioral Interventions",
         provider: "Summit Professional Education",
-        startDate: "2024-07-10",
-        endDate: "2024-07-10",
+        startDate: "2026-09-15",
+        endDate: "2026-09-15",
         format: "Online/Pre-Recorded",
         category: "OT Service Delivery / Direct Practice",
         hours: 2.0,
         ceu: 0.2,
         pdu: 2.0,
-        cycles: ["NBCOT 23-27"],
+        cycles: ["MN 24-26", "NBCOT 23-27"],
         funding: "Personal Funding",
-        instructor: "Summit Faculty",
+        instructor: "Victoria Wood, OTR/L",
         docs: [
-          { type: "Certificate", name: "Interventions to Support Successful Mealtime.pdf", source: "Google Drive" },
-          { type: "Resource", name: "Sensory, Cognitive, and Motor Planning Interventions to Support Successful Mealtime.pdf", source: "Google Drive" }
-        ]
-      },
-      {
-        id: "course-06",
-        title: "Pediatric Behavioral Challenges",
-        provider: "Summit Professional Education",
-        startDate: "2024-08-04",
-        endDate: "2024-08-04",
-        format: "Online/Pre-Recorded",
-        category: "OT Service Delivery / Direct Practice",
-        hours: 1.0,
-        ceu: 0.1,
-        pdu: 1.0,
-        cycles: ["NBCOT 23-27"],
-        funding: "Personal Funding",
-        instructor: "Summit Faculty",
-        docs: [
-          { type: "Certificate", name: "Pediatric Behavioral Challenges Podcast.pdf", source: "Google Drive" }
+          { type: "Certificate", name: "Pediatric Behavioral Interventions.pdf (AOTA ID #0000006357)", source: "Google Drive • CEU Certificates" }
         ]
       },
       {
         id: "course-07",
-        title: "Effective Strategies for Integrating Visual and Motor Learning",
+        title: "The Sensory and Sleep Connection",
         provider: "Summit Professional Education",
-        startDate: "2024-10-16",
-        endDate: "2024-10-26",
-        format: "Online/Pre-Recorded",
-        category: "OT Service Delivery / Direct Practice",
-        hours: 6.0,
-        ceu: 0.6,
-        pdu: 6.0,
-        cycles: ["NBCOT 23-27"],
-        funding: "Personal Funding",
-        instructor: "Summit Faculty",
-        docs: [
-          { type: "Certificate", name: "Effective Strategies for Integrating Visual & Motor Learning.pdf", source: "Google Drive" },
-          { type: "Resource", name: "Effective Strategies for Integrating Visual and Motor Learning Slides.pdf", source: "Google Drive" }
-        ]
-      },
-      {
-        id: "course-08",
-        title: "Executive Functioning Skills: Strategies for Children with ADHD and SPD",
-        provider: "MedBridge",
-        startDate: "2024-10-17",
-        endDate: "2024-10-17",
-        format: "Online/Pre-Recorded",
-        category: "OT Service Delivery / Direct Practice",
-        hours: 1.5,
-        ceu: 0.15,
-        pdu: 1.5,
-        cycles: ["NBCOT 23-27"],
-        funding: "Personal Funding",
-        instructor: "MedBridge Faculty",
-        docs: [
-          { type: "Certificate", name: "Executive Functioning Skills strategies for children with ADHD and SPD.pdf", source: "Google Drive" },
-          { type: "Resource", name: "Executive Functioning Skills strategies for children with ADHD andSPD.pdf", source: "Google Drive" }
-        ]
-      },
-      {
-        id: "course-09",
-        title: "Evidence-Based Assessment and Treatment for School-Rehab Practice",
-        provider: "Summit Professional Education",
-        startDate: "2024-10-24",
-        endDate: "2024-10-24",
-        format: "Online/Pre-Recorded",
-        category: "OT Service Delivery / Direct Practice",
-        hours: 1.0,
-        ceu: 0.1,
-        pdu: 1.0,
-        cycles: ["NBCOT 23-27"],
-        funding: "Personal Funding",
-        instructor: "Summit Faculty",
-        docs: [
-          { type: "Certificate", name: "Evidence-Based Assessment and Treatment fro School Rehab Practice.pdf", source: "Google Drive" }
-        ]
-      },
-      {
-        id: "course-10",
-        title: "Children with ADHD and Self-Regulation Challenges",
-        provider: "Summit Professional Education",
-        startDate: "2024-10-25",
-        endDate: "2024-10-25",
-        format: "Online/Pre-Recorded",
-        category: "OT Service Delivery / Direct Practice",
-        hours: 6.0,
-        ceu: 0.6,
-        pdu: 6.0,
-        cycles: ["NBCOT 23-27"],
-        funding: "Personal Funding",
-        instructor: "Summit Faculty",
-        docs: [
-          { type: "Certificate", name: "Children with ADHD and Self-Regulation Challenges.pdf", source: "Google Drive" },
-          { type: "Resource", name: "Non-Medicated Interventions for Children with ADHD and Self Regulation Challenges.pdf", source: "Google Drive" }
-        ]
-      },
-      {
-        id: "course-11",
-        title: "A Holistic Approach to Stimming",
-        provider: "OccupationalTherapy.com",
-        startDate: "2024-10-28",
-        endDate: "2024-10-28",
-        format: "Online/Pre-Recorded",
-        category: "OT Service Delivery / Direct Practice",
-        hours: 1.0,
-        ceu: 0.1,
-        pdu: 1.0,
-        cycles: ["NBCOT 23-27"],
-        funding: "Personal Funding",
-        instructor: "OccupationalTherapy.com Presenter",
-        docs: [
-          { type: "Certificate", name: "A Holistic Approach to Stimming.pdf", source: "Google Drive" }
-        ]
-      },
-      {
-        id: "course-12",
-        title: "An Executive Functioning View of Poor Impulse Control, Motivation, and Self-Regulation",
-        provider: "Sensational Brain LLC",
-        startDate: "2024-11-08",
-        endDate: "2024-11-08",
+        startDate: "2026-07-22",
+        endDate: "2026-07-22",
         format: "Online/Pre-Recorded",
         category: "OT Service Delivery / Direct Practice",
         hours: 2.0,
         ceu: 0.2,
         pdu: 2.0,
-        cycles: ["NBCOT 23-27"],
+        cycles: ["MN 24-26", "NBCOT 23-27"],
         funding: "Personal Funding",
-        instructor: "Sensational Brain Faculty",
+        instructor: "Jacqueline Schafer-Clay, OTD, OTR/L, C-SIPT",
         docs: [
-          { type: "Certificate", name: "An Executive Functioning View of Poor Impulse Control, Motivation, and Self-Regulation.pdf", source: "Google Drive" }
+          { type: "Certificate", name: "Sensory and Sleep Connection.pdf (AOTA ID #0000003065)", source: "Google Drive • CEU Certificates" }
         ]
       },
       {
-        id: "course-13",
-        title: "Push in Versus Pull-Out School Based Therapy",
+        id: "course-08",
+        title: "Push-In Versus Pull-Out School-Based Therapy",
         provider: "Summit Professional Education",
         startDate: "2026-06-16",
         endDate: "2026-06-16",
@@ -1134,146 +1052,241 @@ firebase deploy</pre>
         funding: "Personal Funding",
         instructor: "Summit Faculty",
         docs: [
-          { type: "Certificate", name: "Push In Vs. Pull Out CEU (6-16-26).pdf", source: "Google Drive" }
+          { type: "Certificate", name: "Push In Vs. Pull Out CEU (6-16-26).pdf", source: "Google Drive • CEU Certificates" }
+        ]
+      },
+      {
+        id: "course-09",
+        title: "An Executive Functioning View of Poor Impulse Control, Motivation, and Self-Regulation",
+        provider: "Sensational Brain LLC",
+        startDate: "2024-11-08",
+        endDate: "2024-11-08",
+        format: "Online/Pre-Recorded",
+        category: "Foundational Knowledge",
+        hours: 2.0,
+        ceu: 0.2,
+        pdu: 2.0,
+        cycles: ["NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "Lori Benson Adams, MEd",
+        docs: [
+          { type: "Certificate", name: "An Executive Functioning View of Poor Impulse Control, Motivation, and Self-Regulation.pdf", source: "Google Drive • CEU Certificates" }
+        ]
+      },
+      {
+        id: "course-10",
+        title: "A Holistic Approach to Stimming (Course 6533)",
+        provider: "OccupationalTherapy.com",
+        startDate: "2024-10-28",
+        endDate: "2024-10-28",
+        format: "Online/Pre-Recorded",
+        category: "OT Service Delivery / Direct Practice",
+        hours: 1.0,
+        ceu: 0.1,
+        pdu: 1.25,
+        cycles: ["NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "Virginia Spielmann, PhD, OTR/L",
+        docs: [
+          { type: "Certificate", name: "A Holistic Approach to Stimming.pdf (1.25 NBCOT PDUs)", source: "Google Drive • CEU Certificates" },
+          { type: "Receipt", name: "occupationaltherapy.com receipt.pdf ($139.48)", source: "Google Drive • CEU Receipts" }
+        ]
+      },
+      {
+        id: "course-11",
+        title: "Children with ADHD and Self-Regulation Challenges",
+        provider: "Summit Professional Education",
+        startDate: "2024-10-25",
+        endDate: "2024-10-25",
+        format: "Online/Pre-Recorded",
+        category: "OT Service Delivery / Direct Practice",
+        hours: 6.0,
+        ceu: 0.6,
+        pdu: 6.0,
+        cycles: ["NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "Colleen Williams, PT",
+        docs: [
+          { type: "Certificate", name: "Children with ADHD and Self-Regulation Challenges.pdf", source: "Google Drive • CEU Certificates" },
+          { type: "Resource", name: "Non-Medicated Interventions for Children with ADHD and Self Regulation Challenges.pdf", source: "Google Drive • CEU Resources" }
+        ]
+      },
+      {
+        id: "course-12",
+        title: "Evidence-Based Assessment and Treatment for School-Rehab Practice",
+        provider: "Summit Professional Education",
+        startDate: "2024-10-24",
+        endDate: "2024-10-24",
+        format: "Online/Pre-Recorded",
+        category: "OT Service Delivery / Direct Practice",
+        hours: 1.0,
+        ceu: 0.1,
+        pdu: 1.0,
+        cycles: ["NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "Jacqueline Schafer-Clay, OTD, OTR/L, C-SIPT",
+        docs: [
+          { type: "Certificate", name: "Evidence-Based Assessment and Treatment fro School Rehab Practice.pdf", source: "Google Drive • CEU Certificates" }
+        ]
+      },
+      {
+        id: "course-13",
+        title: "Executive Functioning Skills: Strategies for Children with ADHD and SPD",
+        provider: "MedBridge",
+        startDate: "2024-10-17",
+        endDate: "2024-10-17",
+        format: "Online/Pre-Recorded",
+        category: "OT Service Delivery / Direct Practice",
+        hours: 1.5,
+        ceu: 0.15,
+        pdu: 1.5,
+        cycles: ["NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "Jenny L. Clark, OTR/L",
+        docs: [
+          { type: "Certificate", name: "Executive Functioning Skills strategies for children with ADHD and SPD.pdf", source: "Google Drive • CEU Certificates" },
+          { type: "Resource", name: "Executive Functioning Skills strategies for children with ADHD andSPD.pdf", source: "Google Drive • CEU Resources" }
         ]
       },
       {
         id: "course-14",
-        title: "The Sensory and Sleep Connection",
+        title: "Effective Strategies for Integrating Visual and Motor Learning",
         provider: "Summit Professional Education",
-        startDate: "2026-07-22",
-        endDate: "2026-07-22",
+        startDate: "2024-10-16",
+        endDate: "2024-10-26",
         format: "Online/Pre-Recorded",
         category: "OT Service Delivery / Direct Practice",
-        hours: 2.0,
-        ceu: 0.2,
-        pdu: 2.0,
-        cycles: ["MN 24-26", "NBCOT 23-27"],
+        hours: 6.0,
+        ceu: 0.6,
+        pdu: 6.0,
+        cycles: ["NBCOT 23-27"],
         funding: "Personal Funding",
-        instructor: "Summit Faculty",
+        instructor: "Jacqueline Schafer-Clay, OTD, OTR/L, C-SIPT",
         docs: [
-          { type: "Certificate", name: "Sensory and Sleep Connection.pdf", source: "Google Drive" }
+          { type: "Certificate", name: "Effective Strategies for Integrating Visual & Motor Learning.pdf", source: "Google Drive • CEU Certificates" },
+          { type: "Resource", name: "Effective Strategies for Integrating Visual and Motor Learning Slides.pdf", source: "Google Drive • CEU Resources" }
         ]
       },
       {
         id: "course-15",
-        title: "Pediatric Behavioral Interventions",
+        title: "Pediatric Behavioral Challenges",
         provider: "Summit Professional Education",
-        startDate: "2026-09-15",
-        endDate: "2026-09-15",
+        startDate: "2024-08-04",
+        endDate: "2024-08-04",
         format: "Online/Pre-Recorded",
         category: "OT Service Delivery / Direct Practice",
-        hours: 2.0,
-        ceu: 0.2,
-        pdu: 2.0,
-        cycles: ["MN 24-26", "NBCOT 23-27"],
+        hours: 1.0,
+        ceu: 0.1,
+        pdu: 1.0,
+        cycles: ["NBCOT 23-27"],
         funding: "Personal Funding",
-        instructor: "Summit Faculty",
+        instructor: "Victoria Wood, OTR/L",
         docs: [
-          { type: "Certificate", name: "Pediatric Behavioral Interventions.pdf", source: "Google Drive" }
+          { type: "Certificate", name: "Pediatric Behavioral Challenges Podcast.pdf", source: "Google Drive • CEU Certificates" }
         ]
       },
       {
         id: "course-16",
-        title: "Mini Practice Quiz: Pediatrics/Schools",
-        provider: "NBCOT",
-        startDate: "2026-10-13",
-        endDate: "2026-10-13",
-        format: "Online/Pre-Recorded",
-        category: "OT Service Delivery / Direct Practice",
-        hours: 0.5,
-        ceu: 0.05,
-        pdu: 0.5,
-        cycles: ["NBCOT 23-27"],
-        funding: "Personal Funding",
-        instructor: "NBCOT Navigator",
-        docs: []
-      },
-      {
-        id: "course-17",
-        title: "Children with Challenging Behaviors",
+        title: "Interventions to Support Successful Mealtime",
         provider: "Summit Professional Education",
-        startDate: "2026-10-28",
-        endDate: "2026-10-29",
+        startDate: "2024-07-10",
+        endDate: "2024-07-10",
         format: "Online/Pre-Recorded",
         category: "OT Service Delivery / Direct Practice",
         hours: 2.0,
         ceu: 0.2,
         pdu: 2.0,
-        cycles: ["MN 24-26", "NBCOT 23-27"],
+        cycles: ["NBCOT 23-27"],
         funding: "Personal Funding",
-        instructor: "Summit Faculty",
+        instructor: "Nisha S. Sanghvi, OTR/L",
         docs: [
-          { type: "Certificate", name: "Children with Challenging Behaviors.pdf", source: "Google Drive" }
+          { type: "Certificate", name: "Interventions to Support Successful Mealtime.pdf", source: "Google Drive • CEU Certificates" },
+          { type: "Resource", name: "Sensory, Cognitive, and Motor Planning Interventions to Support Successful Mealtime.pdf", source: "Google Drive • CEU Resources" }
+        ]
+      },
+      {
+        id: "course-17",
+        title: "Solving the Handwriting Puzzle",
+        provider: "Summit Professional Education",
+        startDate: "2024-06-26",
+        endDate: "2024-06-26",
+        format: "Online/Pre-Recorded",
+        category: "OT Service Delivery / Direct Practice",
+        hours: 2.0,
+        ceu: 0.2,
+        pdu: 2.0,
+        cycles: ["NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "Karin Hessellund Warner, MOT, OTR/L",
+        docs: [
+          { type: "Certificate", name: "Solving the Handwriting Puzzle.pdf (Certificate)", source: "Google Drive • CEU Certificates" },
+          { type: "Resource", name: "Solving the Handwriting Puzzle.pdf (Course Manual)", source: "Google Drive • CEU Resources" }
         ]
       },
       {
         id: "course-18",
-        title: "Minnesota School-Based OT/PT Institute",
-        provider: "MN School-Based OT/PT Institute",
-        startDate: "2026-11-02",
-        endDate: "2026-11-03",
-        format: "Live/In-Person",
+        title: "The Effects of Screen-Time: Recommendations and Alternatives",
+        provider: "Summit Professional Education",
+        startDate: "2024-06-19",
+        endDate: "2024-06-19",
+        format: "Online/Pre-Recorded",
         category: "OT Service Delivery / Direct Practice",
-        hours: 12.0,
-        ceu: 1.2,
-        pdu: 12.0,
-        cycles: ["MN 24-26", "NBCOT 23-27"],
-        funding: "School Funding - Reimbursed",
-        instructor: "MDE / MN School-Based Institute",
+        hours: 1.0,
+        ceu: 0.1,
+        pdu: 1.0,
+        cycles: ["NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "Victoria Wood, OTR/L",
         docs: [
-          { type: "Certificate", name: "2026 MN OT PT Institute CEU Certificate.docx", source: "Google Drive" },
-          { type: "Resource", name: "From Diagnosis to Daily Life Down Syndrome Clinical Essentials and Therapy Tips.pdf", source: "Google Drive" },
-          { type: "Resource", name: "Universal Sensory Rooms in Schools.pdf", source: "Google Drive" },
-          { type: "Resource", name: "BUILDI~1.PDF", source: "Google Drive" }
+          { type: "Certificate", name: "The effects of screen time.pdf", source: "Google Drive • CEU Certificates" }
         ]
       },
       {
         id: "course-19",
-        title: "Sensory Integration and Childhood Trauma",
-        provider: "Summit Professional Education",
-        startDate: "2026-11-05",
-        endDate: "2026-11-10",
+        title: "From Meltdowns to an Occupation-Centered Approach for Self-Regulation and Management",
+        provider: "OccupationalTherapy.com",
+        startDate: "2024-05-29",
+        endDate: "2024-05-29",
         format: "Online/Pre-Recorded",
         category: "OT Service Delivery / Direct Practice",
         hours: 2.0,
         ceu: 0.2,
         pdu: 2.0,
-        cycles: ["MN 24-26", "NBCOT 23-27"],
+        cycles: ["NBCOT 23-27"],
         funding: "Personal Funding",
-        instructor: "Summit Faculty",
+        instructor: "Nicole R. Quint, PhD, Dr.OT, OTR/L",
         docs: [
-          { type: "Certificate", name: "Sensory Integration and Childhood Trauma.pdf", source: "Google Drive" },
-          { type: "Resource", name: "Sensory Integration and Childhood Trauma.pdf", source: "Google Drive" }
+          { type: "Certificate", name: "From Meltdowns to an Occupation Centered Approach for Self-Regulation and Management.pdf", source: "Google Drive • CEU Certificates" },
+          { type: "Resource", name: "From Meltdowns To An Occupation-Centered Approach For Self-Regulation And Management.pdf", source: "Google Drive • CEU Resources" }
         ]
       },
       {
         id: "course-20",
-        title: "The Autistic Brain",
-        provider: "Summit Professional Education",
-        startDate: "2026-11-16",
-        endDate: "2026-11-17",
+        title: "Normal Development of the Hand and Upper Extremity",
+        provider: "MedBridge",
+        startDate: "2023-10-24",
+        endDate: "2024-02-20",
         format: "Online/Pre-Recorded",
-        category: "OT Service Delivery / Direct Practice",
-        hours: 3.0,
-        ceu: 0.3,
-        pdu: 3.0,
-        cycles: ["MN 24-26", "NBCOT 23-27"],
+        category: "Foundational Knowledge",
+        hours: 1.25,
+        ceu: 0.125,
+        pdu: 1.25,
+        cycles: ["NBCOT 23-27"],
         funding: "Personal Funding",
-        instructor: "Summit Faculty",
+        instructor: "Mary Faussett, MOTR/L, CHT",
         docs: [
-          { type: "Certificate", name: "The Autistic Brain.pdf", source: "Google Drive" },
-          { type: "Resource", name: "The Autistic Brain.pdf", source: "Google Drive" }
+          { type: "Certificate", name: "Normal Development of the Hand and Upper Extremity - 1.25 Contact Hours.pdf", source: "Google Drive • CEU Certificates" }
         ]
       }
     ];
 
     // -----------------------------------------------------------------------
-    // 3. Application State & Firebase Firestore Initialization
+    // 3. Application State & Firebase Google Authentication (Locked Email)
     // -----------------------------------------------------------------------
+    const ALLOWED_EMAIL = "sadie.knowlan@gmail.com";
+
     let state = {
       courses: [],
-      nbcotCertNumber: localStorage.getItem("sadie_nbcot_cert_number") || "",
       activeTab: "dashboard",
       cycleFilter: "ALL",
       searchQuery: "",
@@ -1285,7 +1298,9 @@ firebase deploy</pre>
 
     let db = null;
     let auth = null;
-    const appId = typeof __app_id !== "undefined" ? __app_id : "sadie-ot-ceu-tracker";
+    let googleProvider = null;
+    let unsubscribeCourses = null;
+    const appId = typeof __app_id !== "undefined" ? __app_id : "ot-ceu-tracker";
 
     // Sadie's Production Firebase Configuration (sadie-ot-ceu-tracker)
     const DEFAULT_FIREBASE_CONFIG = {
@@ -1297,10 +1312,71 @@ firebase deploy</pre>
       appId: "1:12396486866:web:a83cb74d214c5a5bbf8d0b"
     };
 
-    async function initFirebaseAndData() {
+    function isAuthorizedUser(user) {
+      return Boolean(user && (user.email || "").toLowerCase() === ALLOWED_EMAIL);
+    }
+
+    function updateAuthUI(user) {
       const syncBadge = document.getElementById("sync-badge");
       const syncText = document.getElementById("sync-status-text");
+      const signInBtn = document.getElementById("btn-google-signin");
+      const signedInPill = document.getElementById("user-signed-in-pill");
+      const avatarImg = document.getElementById("user-avatar-img");
+      const initialsBadge = document.getElementById("user-initials-badge");
 
+      syncBadge.classList.remove("hidden");
+
+      if (isAuthorizedUser(user)) {
+        syncBadge.className = "hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200";
+        syncText.textContent = "Cloud Synced";
+        signInBtn.classList.add("hidden");
+        signedInPill.classList.remove("hidden");
+        signedInPill.classList.add("flex");
+
+        if (user.photoURL) {
+          avatarImg.src = user.photoURL;
+          avatarImg.classList.remove("hidden");
+          initialsBadge.classList.add("hidden");
+        } else {
+          avatarImg.classList.add("hidden");
+          initialsBadge.classList.remove("hidden");
+        }
+      } else {
+        syncBadge.className = "hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200";
+        syncText.textContent = "Local Mode";
+        signInBtn.classList.remove("hidden");
+        signedInPill.classList.add("hidden");
+        signedInPill.classList.remove("flex");
+      }
+    }
+
+    function loadLocalFallbackCourses() {
+      try {
+        const cached = localStorage.getItem("sadie_ot_ceu_local_courses");
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            state.courses = parsed;
+            renderAll();
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn("Local cache read skipped:", e);
+      }
+      state.courses = JSON.parse(JSON.stringify(INITIAL_COURSES));
+      renderAll();
+    }
+
+    function persistLocalFallbackCourses() {
+      try {
+        localStorage.setItem("sadie_ot_ceu_local_courses", JSON.stringify(state.courses));
+      } catch (e) {
+        console.warn("Local cache write skipped:", e);
+      }
+    }
+
+    async function initFirebaseAndData() {
       try {
         const firebaseConfig =
           typeof __firebase_config !== "undefined" && __firebase_config
@@ -1312,49 +1388,125 @@ firebase deploy</pre>
           auth = getAuth(app);
           db = getFirestore(app);
 
-          // Authenticate FIRST and await before querying Firestore
-          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-            await signInWithCustomToken(auth, __initial_auth_token);
-          } else {
-            await signInAnonymously(auth);
-          }
+          googleProvider = new GoogleAuthProvider();
+          googleProvider.setCustomParameters({
+            login_hint: ALLOWED_EMAIL,
+            prompt: "select_account"
+          });
 
-          state.user = auth.currentUser;
-          if (state.user) {
-            state.useCloud = true;
-            syncBadge.classList.remove("hidden");
-            syncText.textContent = "Cloud Synced";
-            await seedAndSubscribeFirestore(state.user.uid);
-            return;
+          // Load local data immediately so the dashboard renders with zero delay
+          loadLocalFallbackCourses();
+          updateAuthUI(null);
+
+          onAuthStateChanged(auth, async (user) => {
+            if (unsubscribeCourses) {
+              unsubscribeCourses();
+              unsubscribeCourses = null;
+            }
+
+            if (user) {
+              if (!isAuthorizedUser(user)) {
+                const badEmail = user.email || "Unknown account";
+                await signOut(auth);
+                state.user = null;
+                state.useCloud = false;
+                updateAuthUI(null);
+                loadLocalFallbackCourses();
+                showToast(`Access restricted to ${ALLOWED_EMAIL}. Signed out ${badEmail}.`, "amber");
+                return;
+              }
+
+              state.user = user;
+              state.useCloud = true;
+              updateAuthUI(user);
+              await seedAndSubscribeFirestore(user.uid);
+            } else {
+              state.user = null;
+              state.useCloud = false;
+              updateAuthUI(null);
+              loadLocalFallbackCourses();
+            }
+          });
+          return;
+        }
+      } catch (err) {
+        console.warn("Running in local mode (Firebase initialization issue):", err);
+      }
+
+      updateAuthUI(null);
+      loadLocalFallbackCourses();
+    }
+
+    async function handleGoogleSignIn() {
+      if (!auth || !googleProvider) {
+        showToast("Firebase Auth is not initialized.", "amber");
+        return;
+      }
+      try {
+        const result = await signInWithPopup(auth, googleProvider);
+        const user = result.user;
+        if (!isAuthorizedUser(user)) {
+          const badEmail = user?.email || "unauthorized account";
+          await signOut(auth);
+          state.user = null;
+          state.useCloud = false;
+          updateAuthUI(null);
+          showToast(`Access restricted to ${ALLOWED_EMAIL}. Signed out ${badEmail}.`, "amber");
+          return;
+        }
+        showToast(`Signed in as ${user.email} — syncing Firestore!`, "teal");
+      } catch (err) {
+        console.error("Google sign-in error:", err);
+        if (err.code === "auth/unauthorized-domain") {
+          showToast("Add your github.io domain to Firebase Authorized Domains first.", "amber");
+        } else if (err.code !== "auth/popup-closed-by-user") {
+          showToast(`Sign-in failed: ${err.message}`, "amber");
+        }
+      }
+    }
+
+    async function handleGoogleSignOut() {
+      if (!auth) return;
+      try {
+        if (unsubscribeCourses) {
+          unsubscribeCourses();
+          unsubscribeCourses = null;
+        }
+        await signOut(auth);
+        state.user = null;
+        state.useCloud = false;
+        updateAuthUI(null);
+        loadLocalFallbackCourses();
+        showToast("Signed out. Switched to Local Mode.", "slate");
+      } catch (err) {
+        console.error("Sign-out error:", err);
+        showToast("Error signing out.", "amber");
+      }
+    }
+
+    document.getElementById("btn-google-signin").addEventListener("click", handleGoogleSignIn);
+    document.getElementById("btn-google-signout").addEventListener("click", handleGoogleSignOut);
+
+    async function seedAndSubscribeFirestore(userId) {
+      if (!isAuthorizedUser(state.user) || !db) return;
+
+      // RULE 1: Strict private user path artifacts/ot-ceu-tracker/users/{uid}/courses
+      const coursesCol = collection(db, "artifacts", appId, "users", userId, "courses");
+
+      try {
+        const snap = await getDocs(coursesCol);
+        if (snap.empty) {
+          for (const course of INITIAL_COURSES) {
+            await setDoc(doc(coursesCol, course.id), course);
           }
         }
       } catch (err) {
-        console.warn("Running in standalone prototype mode (Firebase connection unavailable):", err);
+        console.error("Error checking/seeding Firestore:", err);
+        showToast("Firestore permission check failed — verify security rules.", "amber");
       }
 
-      // Standalone fallback if offline or Firebase rules/auth aren't enabled yet
-      state.courses = JSON.parse(JSON.stringify(INITIAL_COURSES));
-      syncBadge.classList.remove("hidden");
-      syncText.textContent = "Offline / Local Mode";
-      renderAll();
-    }
-
-    async function seedAndSubscribeFirestore(userId) {
-      if (!state.user || !db) return;
-
-      // RULE 1: Strict private user paths
-      const coursesCol = collection(db, "artifacts", appId, "users", userId, "courses");
-
-      // Check if empty on first load; pre-populate Sadie's 20 courses
-      const snap = await getDocs(coursesCol);
-      if (snap.empty) {
-        for (const course of INITIAL_COURSES) {
-          await setDoc(doc(coursesCol, course.id), course);
-        }
-      }
-
-      // RULE 2: Simple collection queries without compound orderBy/where; sort in JS memory
-      onSnapshot(
+      // RULE 2: Simple collection query; sort in JS memory
+      unsubscribeCourses = onSnapshot(
         coursesCol,
         (snapshot) => {
           const items = [];
@@ -1362,36 +1514,39 @@ firebase deploy</pre>
             items.push({ id: docSnap.id, ...docSnap.data() });
           });
           state.courses = items;
+          persistLocalFallbackCourses();
           renderAll();
         },
         (error) => {
           console.error("Firestore courses listener error:", error);
-          showToast("Cloud sync warning: viewing cached session data.", "amber");
+          showToast("Cloud sync warning: viewing cached local data.", "amber");
         }
       );
     }
 
     // -----------------------------------------------------------------------
-    // 4. Persistence Helpers (Firestore + In-Memory Sync)
+    // 4. Persistence Helpers (Firestore + Local Fallback Sync)
     // -----------------------------------------------------------------------
     async function saveCourseRecord(courseObj) {
-      if (state.useCloud && state.user && db) {
+      if (state.useCloud && isAuthorizedUser(state.user) && db) {
         const ref = doc(db, "artifacts", appId, "users", state.user.uid, "courses", courseObj.id);
         await setDoc(ref, courseObj);
       } else {
         const idx = state.courses.findIndex((c) => c.id === courseObj.id);
         if (idx >= 0) state.courses[idx] = courseObj;
         else state.courses.push(courseObj);
+        persistLocalFallbackCourses();
         renderAll();
       }
     }
 
     async function deleteCourseRecord(courseId) {
-      if (state.useCloud && state.user && db) {
+      if (state.useCloud && isAuthorizedUser(state.user) && db) {
         const ref = doc(db, "artifacts", appId, "users", state.user.uid, "courses", courseId);
         await deleteDoc(ref);
       } else {
         state.courses = state.courses.filter((c) => c.id !== courseId);
+        persistLocalFallbackCourses();
         renderAll();
       }
     }
@@ -1627,49 +1782,6 @@ firebase deploy</pre>
         .join("");
     }
 
-    function renderAdjustmentsLedger() {
-      const list = document.getElementById("adjustments-ledger-list");
-      document.getElementById("adj-count-badge").textContent = `${state.adjustments.length} ${state.adjustments.length === 1 ? "Entry" : "Entries"}`;
-
-      if (state.adjustments.length === 0) {
-        list.innerHTML = `
-          <div class="rounded-xl border border-dashed border-slate-200 p-6 text-center text-xs text-slate-500">
-            No manual adjustments or non-course credits recorded yet. Your 20 logged courses currently fulfill 100% of your MN License and 103% of your NBCOT requirements.
-          </div>
-        `;
-        return;
-      }
-
-      const sorted = [...state.adjustments].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-      list.innerHTML = sorted
-        .map((a) => {
-          const hrs = Number(a.hours) || 0;
-          const sign = hrs >= 0 ? "+" : "";
-          const badgeColor = hrs >= 0 ? "bg-emerald-50 text-emerald-800 border-emerald-200" : "bg-rose-50 text-rose-800 border-rose-200";
-          const cycleTags = (a.cycles || [])
-            .map((cyc) => `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-white border border-slate-200 text-slate-600">${escapeHtml(cyc)}</span>`)
-            .join("");
-
-          return `
-            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="space-y-1">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-xs font-bold text-slate-900">${escapeHtml(a.type)}</span>
-                  <span class="text-xs text-slate-500">&bull; ${formatDisplayDate(a.date)}</span>
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${badgeColor}">${sign}${formatNum(hrs, 2)} hrs (${sign}${formatNum(hrs * 0.1, 3)} CEU / ${sign}${formatNum(hrs, 2)} PDU)</span>
-                </div>
-                <p class="text-xs text-slate-600">${escapeHtml(a.notes)}</p>
-                <div class="flex flex-wrap items-center gap-1.5 pt-1">${cycleTags}</div>
-              </div>
-              <button data-delete-adj="${a.id}" title="Delete Adjustment" class="self-end sm:self-center p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" /></svg>
-              </button>
-            </div>
-          `;
-        })
-        .join("");
-    }
-
     function renderAll() {
       updateDashboardMetrics();
       renderCourseList();
@@ -1696,6 +1808,17 @@ firebase deploy</pre>
         } else {
           btn.classList.remove("text-teal-700", "font-bold");
           btn.classList.add("text-slate-500", "font-medium");
+        }
+      });
+
+      // Update Desktop Nav styling
+      document.querySelectorAll(".nav-tab-desktop").forEach((btn) => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add("bg-white", "text-teal-800", "shadow-2xs");
+          btn.classList.remove("text-slate-600", "hover:text-slate-900");
+        } else {
+          btn.classList.remove("bg-white", "text-teal-800", "shadow-2xs");
+          btn.classList.add("text-slate-600", "hover:text-slate-900");
         }
       });
 
@@ -1957,8 +2080,6 @@ firebase deploy</pre>
     // -----------------------------------------------------------------------
     // 9. Audit Document Modal Logic
     // -----------------------------------------------------------------------
-    // 10. Audit Document Modal Logic
-    // -----------------------------------------------------------------------
     function openDocModal(courseId) {
       state.activeModalCourseId = courseId;
       const course = state.courses.find((c) => c.id === courseId);
@@ -2150,12 +2271,8 @@ firebase deploy</pre>
       document.body.removeChild(textarea);
     }
 
-    document.getElementById("btn-copy-cli").addEventListener("click", () => {
-      copyTextFallback(document.getElementById("firebase-cli-snippet").textContent, "Firebase CLI commands copied!");
-    });
-
-    document.getElementById("btn-copy-config").addEventListener("click", () => {
-      copyTextFallback(document.getElementById("firebase-config-snippet").textContent, "Firebase config template copied!");
+    document.getElementById("btn-copy-rules").addEventListener("click", () => {
+      copyTextFallback(document.getElementById("firebase-rules-snippet").textContent, "Firestore security rules copied!");
     });
 
     document.getElementById("btn-reseed-data").addEventListener("click", () => {
