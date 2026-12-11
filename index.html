@@ -118,7 +118,7 @@
       </div>
 
       <!-- Desktop Navigation Tabs -->
-      <nav class="hidden md:flex items-center bg-slate-100/90 p-1 rounded-xl border border-slate-200/70" aria-label="Main Navigation">
+      <nav id="desktop-nav" class="hidden md:flex items-center bg-slate-100/90 p-1 rounded-xl border border-slate-200/70 shrink-0" aria-label="Main Navigation">
         <button data-tab="dashboard" class="nav-tab-desktop px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-teal-800 shadow-2xs transition-all">
           Dashboard
         </button>
@@ -1350,7 +1350,7 @@ service cloud.firestore {
       const authGate = document.getElementById("auth-gate-screen");
       const protectedMain = document.getElementById("protected-app-main");
       const protectedMobileNav = document.getElementById("protected-mobile-nav");
-      const desktopNav = document.querySelector("header nav");
+      const desktopNav = document.getElementById("desktop-nav");
       const gateStatus = document.getElementById("auth-gate-status");
 
       syncBadge.classList.remove("hidden");
@@ -1364,13 +1364,12 @@ service cloud.firestore {
         exportCsvBtn.classList.remove("hidden");
         exportCsvBtn.classList.add("flex");
 
-        // Unlock dashboard & navigation
+        // Unlock dashboard & navigation (keep desktopNav hidden below md breakpoint)
         authGate.classList.add("hidden");
         protectedMain.classList.remove("hidden");
         protectedMobileNav.classList.remove("hidden");
         if (desktopNav) {
-          desktopNav.classList.remove("hidden");
-          desktopNav.classList.add("md:flex");
+          desktopNav.className = "hidden md:flex items-center bg-slate-100/90 p-1 rounded-xl border border-slate-200/70 shrink-0";
         }
 
         if (user.photoURL) {
@@ -1382,8 +1381,8 @@ service cloud.firestore {
           initialsBadge.classList.remove("hidden");
         }
       } else {
-        syncBadge.className = "hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200";
-        syncText.textContent = "Locked";
+        syncBadge.className = "hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200";
+        syncText.textContent = "Signed Out";
         signInBtn.classList.remove("hidden");
         signedInPill.classList.add("hidden");
         signedInPill.classList.remove("flex");
@@ -1395,8 +1394,7 @@ service cloud.firestore {
         protectedMain.classList.add("hidden");
         protectedMobileNav.classList.add("hidden");
         if (desktopNav) {
-          desktopNav.classList.add("hidden");
-          desktopNav.classList.remove("md:flex");
+          desktopNav.className = "hidden items-center bg-slate-100/90 p-1 rounded-xl border border-slate-200/70 shrink-0";
         }
         if (gateStatus) {
           gateStatus.textContent = "Protected by Firebase Google Authentication";
