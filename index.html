@@ -1,0 +1,2246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>OT CEU & PDU Tracker — Sadie Knowlan, OTR/L</title>
+  <meta name="description" content="Minnesota OT License CEU & NBCOT Certification PDU Audit Tracker for Sadie Knowlan, OTR/L" />
+  <meta name="theme-color" content="#0d9488" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="OT CEU Tracker" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            sage: {
+              50: '#f4f7f5',
+              100: '#e3ebe6',
+              200: '#c7d7cd',
+              300: '#9eb9a8',
+              400: '#729680',
+              500: '#527963',
+              600: '#3f604e',
+              700: '#344e40',
+              800: '#2b3f35',
+              900: '#24352d',
+            },
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Inline Dynamic Web App Manifest for PWA Installability -->
+  <link id="pwa-manifest" rel="manifest" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%230d9488'/%3E%3Cpath d='M56 96l26 26 54-54' stroke='%23ffffff' stroke-width='16' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f4f7f5;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Custom scrollbar for clean tables and modals */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .progress-ring__circle {
+      transition: stroke-dashoffset 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+    /* Safe area spacing for iOS/Android bottom nav */
+    .pb-safe {
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+    }
+    .bottom-nav-safe {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- Toast Notification Banner (Replaces alert/confirm) -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand & Credential Badge -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-600 to-sage-700 flex items-center justify-center text-white shadow-sm shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight truncate">OT CEU &amp; PDU Tracker</h1>
+            <span id="sync-badge" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span id="sync-status-text">Syncing...</span>
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 truncate">Sadie Knowlan, OTR/L &bull; MN Lic #107141 &bull; NBCOT #489561</p>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation Tabs -->
+      <nav class="hidden md:flex items-center bg-slate-100/90 p-1 rounded-xl border border-slate-200/70" aria-label="Primary">
+        <button data-tab="dashboard" class="nav-tab-desktop px-4 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 bg-white text-teal-700 shadow-xs">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+          Dashboard
+        </button>
+        <button data-tab="log-course" class="nav-tab-desktop px-4 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 text-slate-600 hover:text-slate-900">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
+          Log Course &amp; Docs
+        </button>
+      </nav>
+
+      <!-- Utility Actions: CSV Export & Firebase PWA Deploy Drawer -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-export-csv" title="Export MN Board Audit CSV" class="p-2 sm:px-3 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-2xs">
+          <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
+          <span class="hidden sm:inline">Audit CSV</span>
+        </button>
+        <button id="btn-open-deploy" title="Install PWA & Firebase Hosting Guide" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-xs">
+          <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" /></svg>
+          <span>Install / Deploy</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-safe">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: DASHBOARD                                                    -->
+    <!-- =================================================================== -->
+    <section id="view-dashboard" class="space-y-6">
+
+      <!-- PWA Install Banner (Shown if installable or dismissible tip) -->
+      <div id="pwa-install-banner" class="bg-gradient-to-r from-teal-700 via-teal-600 to-sage-700 rounded-2xl p-4 text-white shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-xs flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 8.25H7.5a2.25 2.25 0 00-2.25 2.25v9a2.25 2.25 0 002.25 2.25h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25H15M9 12l3 3m0 0l3-3m-3 3V2.25" /></svg>
+          </div>
+          <div>
+            <p class="text-sm font-bold">Install OT CEU Tracker on Your Phone</p>
+            <p class="text-xs text-teal-100">Add to your Home Screen for one-tap mobile logging and instant audit access.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 self-end sm:self-center">
+          <button id="btn-trigger-install" class="px-3.5 py-1.5 rounded-xl bg-white text-teal-800 font-semibold text-xs hover:bg-teal-50 transition-colors shadow-2xs">
+            Install / Guide
+          </button>
+          <button id="btn-dismiss-banner" class="p-1.5 rounded-lg text-teal-100 hover:bg-white/10" aria-label="Dismiss">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Verified Credential & Renewal Schedule Strip -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            MN OT License #107141 (Active)
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sage-100 text-sage-900 border border-sage-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            NBCOT OTR&reg; Cert #489561 (Active)
+          </span>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+            NPI #1629768874
+          </span>
+          <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-50 text-slate-600 border border-slate-200/80">
+            Initial Cert: 03/08/2023 &bull; MN Biennial Birth-Month Renewal: Nov 30
+          </span>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs shrink-0">
+          <a href="https://otp.hlb.state.mn.us/#/onlineEntitySearch" target="_blank" rel="noopener noreferrer" class="font-semibold text-teal-700 hover:underline flex items-center gap-1">
+            <span>MN Board Lookup</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>
+          </a>
+          <span class="text-slate-300">|</span>
+          <a href="https://www.nbcot.org/home/verifycredentials" target="_blank" rel="noopener noreferrer" class="font-semibold text-sage-700 hover:underline flex items-center gap-1">
+            <span>NBCOT Verify</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- NBCOT Renewal Log Retirement / Propelus CE Broker Transition Notice -->
+      <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" /></svg>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-bold text-amber-950">NBCOT Renewal Log Transition Notice (Dec 31, 2026)</p>
+            <p class="text-xs text-amber-900 mt-0.5">
+              NBCOT retires its legacy online Renewal Log on <strong>December 31, 2026</strong> as renewal tracking transitions to <strong>Propelus CE Broker</strong> ahead of your <strong>March 31, 2027</strong> renewal. Keep an offline CSV backup of your 37.25 PDUs and Drive certificates ready.
+            </p>
+          </div>
+        </div>
+        <button id="btn-banner-export-csv" class="px-3.5 py-2 rounded-xl bg-amber-900 hover:bg-amber-800 text-white text-xs font-bold shrink-0 self-end sm:self-center transition-colors shadow-2xs">
+          Export Backup CSV
+        </button>
+      </div>
+
+      <!-- Three Cycle Progress Cards: Active MN 2026–2028, Completed MN 2024–2026, Active NBCOT 2023–2027 -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+        <!-- Card 1: Active MN OT License (Dec 1, 2026 – Nov 30, 2028) -->
+        <div class="bg-white rounded-2xl border-2 border-teal-500/40 p-5 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-600 text-white">Active MN Cycle</span>
+                  <span class="text-xs font-medium text-slate-400">Lic #107141</span>
+                </div>
+                <h2 class="text-base font-bold text-slate-900 mt-1.5">MN OT License (2026–2028)</h2>
+                <p class="text-xs text-slate-500">Dec 1, 2026 – Nov 30, 2028 &bull; 0.1 CEU/hr</p>
+              </div>
+              <span id="mn26-status-pill" class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 shrink-0">
+                24.0 hrs left
+              </span>
+            </div>
+
+            <div class="flex items-center gap-4 my-4">
+              <!-- SVG Progress Ring -->
+              <div class="relative w-20 h-20 shrink-0">
+                <svg class="w-20 h-20" viewBox="0 0 100 100">
+                  <circle class="text-slate-100" stroke-width="10" stroke="currentColor" fill="transparent" r="40" cx="50" cy="50" />
+                  <circle id="mn26-progress-ring" class="text-teal-600 progress-ring__circle" stroke-width="10" stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-linecap="round" stroke="currentColor" fill="transparent" r="40" cx="50" cy="50" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="mn26-percent-label" class="text-base font-extrabold text-slate-900">0%</span>
+                  <span class="text-[9px] font-medium text-slate-400 uppercase tracking-wider">24 Hrs</span>
+                </div>
+              </div>
+
+              <!-- Numeric Stats -->
+              <div class="flex-1 space-y-1.5">
+                <div>
+                  <div class="flex items-baseline gap-1">
+                    <span id="mn26-hours-val" class="text-2xl font-extrabold text-slate-900">0.0</span>
+                    <span class="text-xs font-semibold text-slate-500">/ 24.0 hrs</span>
+                  </div>
+                  <p class="text-xs font-semibold text-teal-700">
+                    <span id="mn26-ceu-val">0.00 CEUs</span> / 2.40 CEUs
+                  </p>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-2 border border-slate-100">
+                  <p class="text-[10px] text-slate-500">Next Birth-Month Due Date</p>
+                  <p id="mn26-countdown" class="text-xs font-bold text-slate-800">Nov 30, 2028</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span>Min 18 hrs Direct OT Practice</span>
+            <button data-filter-cycle="MN 26-28" class="quick-filter-btn font-semibold text-teal-700 hover:text-teal-800">Filter Cycle &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Card 2: Completed MN OT License (Dec 2024 – Nov 30, 2026) -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Completed Cycle</span>
+                  <span class="text-xs font-medium text-slate-400">Lic #107141</span>
+                </div>
+                <h2 class="text-base font-bold text-slate-900 mt-1.5">MN OT License (2024–2026)</h2>
+                <p class="text-xs text-slate-500">Dec 1, 2024 – Nov 30, 2026 &bull; Audit Archive</p>
+              </div>
+              <span id="mn-status-pill" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 shrink-0">
+                100% Complete
+              </span>
+            </div>
+
+            <div class="flex items-center gap-4 my-4">
+              <!-- SVG Progress Ring -->
+              <div class="relative w-20 h-20 shrink-0">
+                <svg class="w-20 h-20" viewBox="0 0 100 100">
+                  <circle class="text-slate-100" stroke-width="10" stroke="currentColor" fill="transparent" r="40" cx="50" cy="50" />
+                  <circle id="mn-progress-ring" class="text-emerald-600 progress-ring__circle" stroke-width="10" stroke-dasharray="251.2" stroke-dashoffset="0" stroke-linecap="round" stroke="currentColor" fill="transparent" r="40" cx="50" cy="50" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="mn-percent-label" class="text-base font-extrabold text-slate-900">100%</span>
+                  <span class="text-[9px] font-medium text-slate-400 uppercase tracking-wider">Goal Met</span>
+                </div>
+              </div>
+
+              <!-- Numeric Stats -->
+              <div class="flex-1 space-y-1.5">
+                <div>
+                  <div class="flex items-baseline gap-1">
+                    <span id="mn-hours-val" class="text-2xl font-extrabold text-slate-900">24.0</span>
+                    <span class="text-xs font-semibold text-slate-500">/ 24.0 hrs</span>
+                  </div>
+                  <p class="text-xs font-semibold text-emerald-700">
+                    <span id="mn-ceu-val">2.40 CEUs</span> / 2.40 CEUs
+                  </p>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-2 border border-slate-100">
+                  <p class="text-[10px] text-slate-500">Direct OT Practice</p>
+                  <p id="mn-direct-val" class="text-xs font-bold text-slate-800">24.0 hrs (100%)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span>MN Stat. 148.6443 Audit Ready</span>
+            <button data-filter-cycle="MN 24-26" class="quick-filter-btn font-semibold text-emerald-700 hover:text-emerald-800">View 7 Courses &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Card 3: NBCOT Certification (03/08/2023 – 03/31/2027 Cycle) -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sage-100 text-sage-800 border border-sage-200">NBCOT OTR&reg;</span>
+                  <span class="text-xs font-semibold text-slate-500">Cert #489561</span>
+                </div>
+                <h2 class="text-base font-bold text-slate-900 mt-1.5">NBCOT Cycle (2023–2027)</h2>
+                <p class="text-xs text-slate-500">Mar 8, 2023 – Mar 31, 2027 &bull; 1.0 PDU/hr</p>
+              </div>
+              <span id="nbcot-status-pill" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 shrink-0">
+                103% Complete
+              </span>
+            </div>
+
+            <div class="flex items-center gap-4 my-4">
+              <!-- SVG Progress Ring -->
+              <div class="relative w-20 h-20 shrink-0">
+                <svg class="w-20 h-20" viewBox="0 0 100 100">
+                  <circle class="text-slate-100" stroke-width="10" stroke="currentColor" fill="transparent" r="40" cx="50" cy="50" />
+                  <circle id="nbcot-progress-ring" class="text-sage-600 progress-ring__circle" stroke-width="10" stroke-dasharray="251.2" stroke-dashoffset="0" stroke-linecap="round" stroke="currentColor" fill="transparent" r="40" cx="50" cy="50" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="nbcot-percent-label" class="text-base font-extrabold text-slate-900">103%</span>
+                  <span class="text-[9px] font-medium text-slate-400 uppercase tracking-wider">36+ PDUs</span>
+                </div>
+              </div>
+
+              <!-- Numeric Stats -->
+              <div class="flex-1 space-y-1.5">
+                <div>
+                  <div class="flex items-baseline gap-1">
+                    <span id="nbcot-pdu-val" class="text-2xl font-extrabold text-slate-900">37.25</span>
+                    <span class="text-xs font-semibold text-slate-500">/ 36.0 PDUs</span>
+                  </div>
+                  <p class="text-xs font-semibold text-sage-700">
+                    Surplus: <span id="nbcot-surplus-val">+1.25 PDUs</span>
+                  </p>
+                </div>
+
+                <div class="bg-slate-50 rounded-xl p-2 border border-slate-100">
+                  <p class="text-[10px] text-slate-500">Due Mar 31, 2027</p>
+                  <p id="nbcot-countdown" class="text-xs font-bold text-teal-700">111 Days Left</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span>AOTA Approved &amp; Navigator Units</span>
+            <button data-filter-cycle="NBCOT 23-27" class="quick-filter-btn font-semibold text-sage-700 hover:text-sage-900">View NBCOT &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paid Subscriptions & Baseline Tools Tracker Widget -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" /></svg>
+              Baseline CEU Platforms &amp; Subscriptions
+            </h3>
+            <p class="text-xs text-slate-500">Tracked from your Google Drive CEU receipts &amp; annual renewal schedules</p>
+          </div>
+          <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1 rounded-full self-start sm:self-center">
+            Annual Spend: $329.47/yr
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Summit Professional Education -->
+          <div class="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-sm text-slate-900">Summit Professional Ed</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-100 text-teal-800">Active</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">All Access Subscription (Ivy Rehab Network Discount)</p>
+            </div>
+            <div class="mt-3 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-900">$189.99 / yr</span>
+              <span class="text-amber-700 font-medium">Renews Apr 21</span>
+            </div>
+          </div>
+
+          <!-- OccupationalTherapy.com -->
+          <div class="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-sm text-slate-900">OccupationalTherapy.com</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-100 text-teal-800">Auto-Renew</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">Annual Unlimited CEU Membership ($129 + tax)</p>
+            </div>
+            <div class="mt-3 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-900">$139.48 / yr</span>
+              <span class="text-amber-700 font-medium">Renews Apr 21</span>
+            </div>
+          </div>
+
+          <!-- MedBridge -->
+          <div class="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-sm text-slate-900">MedBridge Education</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sage-100 text-sage-800">Verified</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">AOTA &amp; MN Board Approved Provider Courses</p>
+            </div>
+            <div class="mt-3 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs">
+              <span class="font-semibold text-slate-700">2 Courses Logged</span>
+              <span class="text-slate-500">2.75 Contact Hrs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audit Readiness & Course Log Section -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+        <div class="p-5 sm:p-6 border-b border-slate-100">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <h3 class="text-lg font-bold text-slate-900">Audit Readiness &amp; Course Log</h3>
+                <span id="course-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">20 Entries</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Click any document badge to inspect Drive file references or upload local proof of participation.</p>
+            </div>
+
+            <!-- Search and Cycle Filter Controls -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <div class="relative">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
+                <input id="search-courses" type="text" placeholder="Search course or provider..." class="w-full sm:w-64 pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-hidden transition-all" />
+              </div>
+
+              <div class="flex items-center bg-slate-100 p-1 rounded-xl text-xs font-semibold overflow-x-auto">
+                <button data-cycle="ALL" class="cycle-filter-btn px-3 py-1.5 rounded-lg bg-white text-teal-800 shadow-2xs whitespace-nowrap">All Cycles</button>
+                <button data-cycle="MN 26-28" class="cycle-filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 whitespace-nowrap">MN 2026–2028</button>
+                <button data-cycle="MN 24-26" class="cycle-filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 whitespace-nowrap">MN 2024–2026</button>
+                <button data-cycle="NBCOT 23-27" class="cycle-filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 whitespace-nowrap">NBCOT 2023–2027</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course Cards / Responsive Table List -->
+        <div id="course-list-container" class="divide-y divide-slate-100">
+          <!-- Dynamically populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: LOG COURSE & DOCS                                            -->
+    <!-- =================================================================== -->
+    <section id="view-log-course" class="hidden max-w-4xl mx-auto space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-8 shadow-xs">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">New Continuing Education Entry</span>
+            <h2 id="form-heading" class="text-xl font-bold text-slate-900 mt-0.5">Log Course &amp; Audit Documentation</h2>
+          </div>
+          <button id="btn-reset-course-form" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-800 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50">
+            Clear Form
+          </button>
+        </div>
+
+        <form id="course-form" class="space-y-6">
+          <input type="hidden" id="edit-course-id" value="" />
+
+          <!-- Live Unit Conversion Calculator Card -->
+          <div class="rounded-2xl bg-gradient-to-br from-teal-50 via-sage-50 to-white border border-teal-200/80 p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex-1">
+                <label for="course-hours" class="block text-xs font-bold uppercase tracking-wider text-teal-900 mb-1.5">
+                  Contact Hours Completed *
+                </label>
+                <div class="flex items-center gap-3">
+                  <input id="course-hours" type="number" step="0.25" min="0.25" max="100" value="2.0" required class="w-32 px-3.5 py-2.5 text-lg font-extrabold text-slate-900 bg-white rounded-xl border border-teal-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-hidden" />
+                  <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-white px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-700">
+                    <input id="nbcot-bonus-toggle" type="checkbox" class="rounded text-teal-600 focus:ring-teal-500 w-4 h-4" />
+                    <span>1.25x NBCOT Assessment Bonus</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Live Output Readout -->
+              <div class="flex items-center gap-3 sm:gap-4 bg-white px-4 py-3 rounded-xl border border-teal-100 shadow-2xs">
+                <div>
+                  <p class="text-[11px] font-medium text-slate-500">MN License CEUs</p>
+                  <p id="calc-ceu-output" class="text-lg font-extrabold text-teal-700">0.20 CEU</p>
+                  <p class="text-[10px] text-slate-400">0.1 CEU / hr</p>
+                </div>
+                <div class="h-8 w-px bg-slate-200"></div>
+                <div>
+                  <p class="text-[11px] font-medium text-slate-500">NBCOT PDUs</p>
+                  <p id="calc-pdu-output" class="text-lg font-extrabold text-sage-700">2.00 PDU</p>
+                  <p id="calc-pdu-rate" class="text-[10px] text-slate-400">1.0 PDU / hr</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Course Core Details -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+              <label for="course-title" class="block text-xs font-semibold text-slate-700 mb-1.5">Course or Activity Title *</label>
+              <input id="course-title" type="text" required placeholder="e.g., Executive Functioning Interventions in School-Based OT" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-hidden" />
+            </div>
+
+            <div>
+              <label for="course-provider" class="block text-xs font-semibold text-slate-700 mb-1.5">Approved Provider / Sponsor *</label>
+              <input id="course-provider" list="provider-options" required placeholder="Select or type provider..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-hidden" />
+              <datalist id="provider-options">
+                <option value="Summit Professional Education"></option>
+                <option value="OccupationalTherapy.com"></option>
+                <option value="MedBridge"></option>
+                <option value="MN School-Based OT/PT Institute"></option>
+                <option value="Sensational Brain LLC"></option>
+                <option value="NBCOT"></option>
+                <option value="AOTA"></option>
+              </datalist>
+            </div>
+
+            <div>
+              <label for="course-format" class="block text-xs font-semibold text-slate-700 mb-1.5">Delivery Format</label>
+              <select id="course-format" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-white focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-hidden">
+                <option value="Online/Pre-Recorded">Online / Pre-Recorded</option>
+                <option value="Live/In-Person">Live / In-Person</option>
+                <option value="Live Webinar">Live Webinar</option>
+                <option value="Self-Study / Podcast">Self-Study / Podcast</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="course-start-date" class="block text-xs font-semibold text-slate-700 mb-1.5">Start Date</label>
+              <input id="course-start-date" type="date" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-hidden" />
+            </div>
+
+            <div>
+              <label for="course-end-date" class="block text-xs font-semibold text-slate-700 mb-1.5">Completion Date *</label>
+              <input id="course-end-date" type="date" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-hidden" />
+            </div>
+
+            <div>
+              <label for="course-category" class="block text-xs font-semibold text-slate-700 mb-1.5">OT Content Category</label>
+              <select id="course-category" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-white focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-hidden">
+                <option value="OT Service Delivery / Direct Practice">OT Service Delivery / Direct Practice</option>
+                <option value="Foundational Knowledge">Foundational Knowledge</option>
+                <option value="Ethics">Ethics &amp; Jurisprudence</option>
+                <option value="Supervision/Mentoring">Supervision / Mentoring</option>
+                <option value="General">General Professional Development</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="course-funding" class="block text-xs font-semibold text-slate-700 mb-1.5">Funding / Reimbursement Status</label>
+              <select id="course-funding" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-white focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-hidden">
+                <option value="Personal Funding">Personal Funding (Annual Subscription)</option>
+                <option value="School Funding - Reimbursed">School Funding - Reimbursed</option>
+                <option value="Employer Paid">Employer Paid</option>
+                <option value="Free">Free / Included</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="course-instructor" class="block text-xs font-semibold text-slate-700 mb-1.5">Instructor / AOTA Approval ID (Optional)</label>
+              <input id="course-instructor" type="text" placeholder="e.g., Jane Doe, OTD, OTR/L • AOTA Approved Provider #1234" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-hidden" />
+            </div>
+          </div>
+
+          <!-- Applicable Renewal Cycles Checkboxes -->
+          <div>
+            <span class="block text-xs font-semibold text-slate-700 mb-2">Apply Credits Toward Renewal Cycles *</span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border-2 border-teal-500/40 bg-teal-50/30 hover:bg-teal-50/60 cursor-pointer">
+                <input type="checkbox" name="cycles" value="MN 26-28" checked class="w-4 h-4 rounded text-teal-600 focus:ring-teal-500" />
+                <div>
+                  <p class="text-xs font-bold text-slate-900">MN License 2026–2028</p>
+                  <p class="text-[11px] text-teal-700 font-medium">Active &bull; Due Nov 30, 2028</p>
+                </div>
+              </label>
+
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-teal-50/40 cursor-pointer">
+                <input type="checkbox" name="cycles" value="NBCOT 23-27" checked class="w-4 h-4 rounded text-teal-600 focus:ring-teal-500" />
+                <div>
+                  <p class="text-xs font-bold text-slate-900">NBCOT 2023–2027</p>
+                  <p class="text-[11px] text-slate-500">Due Mar 31, 2027</p>
+                </div>
+              </label>
+
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-teal-50/40 cursor-pointer">
+                <input type="checkbox" name="cycles" value="MN 24-26" class="w-4 h-4 rounded text-teal-600 focus:ring-teal-500" />
+                <div>
+                  <p class="text-xs font-bold text-slate-900">MN License 2024–2026</p>
+                  <p class="text-[11px] text-slate-500">Completed Nov 30, 2026</p>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Audit Documentation Attachments -->
+          <div class="rounded-2xl border border-slate-200 p-4 sm:p-5 bg-slate-50/50 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Audit Documentation &amp; Google Drive Links</h3>
+                <p class="text-xs text-slate-500">Attach certificates, handouts/slides, or receipts for instant MN Board / NBCOT audit readiness.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-semibold text-slate-600">PDF / DOCX / JPG</span>
+            </div>
+
+            <!-- Drag & Drop / File Upload Zone -->
+            <div id="drop-zone" class="border-2 border-dashed border-slate-300 hover:border-teal-500 rounded-xl p-5 text-center bg-white transition-colors cursor-pointer">
+              <input id="doc-file-input" type="file" multiple accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" class="hidden" />
+              <svg class="w-8 h-8 text-teal-600 mx-auto mb-2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" /></svg>
+              <p class="text-xs font-semibold text-slate-800">Tap to attach Certificate, Slides, or Receipt</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">or drag and drop files here</p>
+            </div>
+
+            <!-- Optional Google Drive Link / Filename Entry -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <select id="manual-doc-type" class="px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white">
+                <option value="Certificate">Certificate</option>
+                <option value="Resource">Class Resource / Slides</option>
+                <option value="Receipt">Payment Receipt</option>
+              </select>
+              <input id="manual-doc-name" type="text" placeholder="Drive filename (e.g., Certificate.pdf)" class="px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white" />
+              <button id="btn-add-doc-ref" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition-colors">
+                + Add Drive File Ref
+              </button>
+            </div>
+
+            <!-- Staged Attachments List -->
+            <div id="staged-docs-list" class="space-y-2"></div>
+          </div>
+
+          <div class="flex items-center justify-end gap-3 pt-2">
+            <button type="button" data-tab="dashboard" class="nav-cancel-btn px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+              Cancel
+            </button>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold shadow-sm transition-colors flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+              <span id="submit-course-label">Save Course &amp; Units</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 bottom-nav-safe shadow-lg" aria-label="Mobile Navigation">
+    <div class="grid grid-cols-2 h-16">
+      <button data-tab="dashboard" class="nav-tab-mobile flex flex-col items-center justify-center gap-1 text-teal-700 font-bold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+        <span class="text-[11px]">Dashboard</span>
+      </button>
+
+      <button data-tab="log-course" class="nav-tab-mobile flex flex-col items-center justify-center gap-1 text-slate-500 font-medium">
+        <div class="w-8 h-8 -mt-2 rounded-full bg-teal-600 text-white flex items-center justify-center shadow-md">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
+        </div>
+        <span class="text-[11px]">Log Course</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: DOCUMENT AUDIT PREVIEW & ATTACHMENT DRAWER                   -->
+  <!-- ===================================================================== -->
+  <div id="doc-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div class="min-w-0 pr-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Audit Evidence Folder</span>
+          <h3 id="doc-modal-title" class="text-base font-bold text-slate-900 truncate">Course Documentation</h3>
+        </div>
+        <button id="btn-close-doc-modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4 max-h-[70vh] overflow-y-auto">
+        <div id="doc-modal-list" class="space-y-2.5"></div>
+
+        <!-- Quick Attach File to Existing Course -->
+        <div class="pt-3 border-t border-slate-100">
+          <p class="text-xs font-bold text-slate-700 mb-2">Attach Additional Audit Proof</p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <select id="quick-doc-type" class="px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50">
+              <option value="Certificate">Certificate</option>
+              <option value="Resource">Class Resource</option>
+              <option value="Receipt">Receipt</option>
+            </select>
+            <label class="flex-1 px-3 py-2 rounded-xl border border-dashed border-teal-400 bg-teal-50/50 hover:bg-teal-50 text-teal-800 text-xs font-semibold text-center cursor-pointer">
+              <span>+ Choose Local File</span>
+              <input id="quick-doc-file" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+        <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-teal-700 hover:underline flex items-center gap-1">
+          <span>Open Google Drive CEU Folder</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>
+        </a>
+        <button id="btn-done-doc-modal" class="px-4 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-semibold">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: PWA INSTALL & FIREBASE HOSTING DEPLOYMENT GUIDE              -->
+  <!-- ===================================================================== -->
+  <div id="deploy-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-teal-400">Mobile PWA &amp; Cloud Setup</span>
+          <h3 class="text-lg font-bold">Install on Phone &amp; Deploy to Firebase Hosting</h3>
+        </div>
+        <button id="btn-close-deploy" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 max-h-[75vh] overflow-y-auto text-sm text-slate-700">
+        <!-- Step 1: Phone Install Instructions -->
+        <div class="rounded-xl bg-teal-50/70 border border-teal-200 p-4 space-y-2">
+          <h4 class="font-bold text-teal-950 flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-teal-600 text-white text-xs flex items-center justify-center">1</span>
+            Install on iPhone or Android (Home Screen App)
+          </h4>
+          <ul class="text-xs text-teal-900 space-y-1.5 pl-7 list-disc">
+            <li><strong>iPhone (Safari):</strong> Tap the <strong>Share</strong> icon (square with upward arrow) &rarr; scroll down and tap <strong>"Add to Home Screen"</strong> &rarr; tap <strong>Add</strong>.</li>
+            <li><strong>Android (Chrome):</strong> Tap the <strong>three-dot menu (&vellip;)</strong> &rarr; tap <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.</li>
+          </ul>
+          <button id="btn-native-pwa-prompt" class="hidden mt-2 ml-7 px-3.5 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-bold hover:bg-teal-700">
+            Trigger Browser Install Prompt Now
+          </button>
+        </div>
+
+        <!-- Step 2: Firebase CLI Deployment Commands -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-slate-800 text-white text-xs flex items-center justify-center">2</span>
+              Deploy to Firebase Hosting + Firestore (5-Minute Setup)
+            </h4>
+            <button id="btn-copy-cli" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+              Copy Commands
+            </button>
+          </div>
+          <p class="text-xs text-slate-500">Save this HTML file as <code class="bg-slate-100 px-1 py-0.5 rounded">public/index.html</code> in a new folder and run:</p>
+          <pre id="firebase-cli-snippet" class="bg-slate-900 text-teal-300 p-3.5 rounded-xl text-xs overflow-x-auto font-mono leading-relaxed">npm install -g firebase-tools
+firebase login
+firebase init hosting firestore storage
+# Choose existing or new Firebase project, set public directory to "public"
+# Configure as single-page app: Yes
+firebase deploy</pre>
+        </div>
+
+        <!-- Step 3: Firebase Config Template -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-slate-800 text-white text-xs flex items-center justify-center">3</span>
+              Your Firebase Web App Config Snippet
+            </h4>
+            <button id="btn-copy-config" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+              Copy Config
+            </button>
+          </div>
+          <pre id="firebase-config-snippet" class="bg-slate-100 text-slate-800 p-3.5 rounded-xl text-xs overflow-x-auto font-mono border border-slate-200">const firebaseConfig = {
+  apiKey: "YOUR_FIREBASE_API_KEY",
+  authDomain: "sadie-ot-ceu-tracker.firebaseapp.com",
+  projectId: "sadie-ot-ceu-tracker",
+  storageBucket: "sadie-ot-ceu-tracker.firebasestorage.app",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};</pre>
+        </div>
+
+        <!-- Reset Demo Data Option -->
+        <div class="pt-3 border-t border-slate-200 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold text-slate-800">Restore Pre-Populated Drive &amp; Sheet Baseline</p>
+            <p class="text-[11px] text-slate-500">Re-seeds all 20 historical courses from your Continuing Education Tracker.</p>
+          </div>
+          <button id="btn-reseed-data" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold">
+            Re-Sync Baseline
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONFIRMATION MODAL (Replaces window.confirm)                          -->
+  <!-- ===================================================================== -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200 space-y-4">
+      <h3 id="confirm-title" class="text-base font-bold text-slate-900">Confirm Action</h3>
+      <p id="confirm-message" class="text-xs text-slate-600 leading-relaxed">Are you sure you want to proceed?</p>
+      <div class="flex justify-end gap-2">
+        <button id="btn-confirm-cancel" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">Cancel</button>
+        <button id="btn-confirm-ok" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & FIREBASE / FIRESTORE INTEGRATION                  -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // -----------------------------------------------------------------------
+    // 1. PWA Manifest Setup (Dynamic Blob Manifest for Single-File PWA)
+    // -----------------------------------------------------------------------
+    (function setupPWAManifest() {
+      const manifest = {
+        name: "OT CEU & PDU Audit Tracker — Sadie Knowlan, OTR/L",
+        short_name: "OT CEU Tracker",
+        description: "Minnesota OT License (24 hrs / 2.4 CEUs) & NBCOT Certification (36 PDUs) Tracker",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#f4f7f5",
+        theme_color: "#0d9488",
+        icons: [
+          {
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%230d9488'/%3E%3Cpath d='M56 96l26 26 54-54' stroke='%23ffffff' stroke-width='16' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E",
+            sizes: "192x192",
+            type: "image/svg+xml"
+          },
+          {
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230d9488'/%3E%3Cpath d='M148 256l70 70 146-146' stroke='%23ffffff' stroke-width='42' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E",
+            sizes: "512x512",
+            type: "image/svg+xml"
+          }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      document.getElementById("pwa-manifest").setAttribute("href", URL.createObjectURL(blob));
+    })();
+
+    // Capture browser PWA install prompt if supported
+    let deferredInstallPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      document.getElementById("btn-native-pwa-prompt").classList.remove("hidden");
+    });
+
+    // -----------------------------------------------------------------------
+    // 2. Sadie Knowlan's Exact Pre-Populated Historical Courses (20 Entries)
+    //    MN 24-26 total = 1.0 + 2.0 + 2.0 + 2.0 + 12.0 + 2.0 + 3.0 = 24.0 hrs (2.4 CEUs)
+    //    MN 26-28 total = 0.0 hrs (0.0 CEUs) — Active Cycle (Dec 1, 2026 – Nov 30, 2028)
+    //    NBCOT 23-27 total = 1.25+2+1+2+2+1+6+1.5+1+6+1+2+1+2+2+0.5+2+12 = 37.25 PDUs
+    // -----------------------------------------------------------------------
+    const INITIAL_COURSES = [
+      {
+        id: "course-01",
+        title: "Normal Development of the Hand and Upper Extremity",
+        provider: "MedBridge",
+        startDate: "2023-10-24",
+        endDate: "2024-02-20",
+        format: "Online/Pre-Recorded",
+        category: "OT Service Delivery / Direct Practice",
+        hours: 1.25,
+        ceu: 0.125,
+        pdu: 1.25,
+        cycles: ["NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "MedBridge Faculty",
+        docs: [
+          { type: "Certificate", name: "Normal Development of the Hand and Upper Extremity - 1.25 Contact Hours.pdf", source: "Google Drive" }
+        ]
+      },
+      {
+        id: "course-02",
+        title: "From Meltdowns to an Occupation-Centered Approach for Self-Regulation and Management",
+        provider: "OccupationalTherapy.com",
+        startDate: "2024-05-29",
+        endDate: "2024-05-29",
+        format: "Online/Pre-Recorded",
+        category: "OT Service Delivery / Direct Practice",
+        hours: 2.0,
+        ceu: 0.2,
+        pdu: 2.0,
+        cycles: ["NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "OccupationalTherapy.com Presenter",
+        docs: [
+          { type: "Certificate", name: "From Meltdowns to an Occupation Centered Approach for Self-Regulation and Management.pdf", source: "Google Drive" },
+          { type: "Resource", name: "From Meltdowns To An Occupation-Centered Approach For Self-Regulation And Management.pdf", source: "Google Drive" }
+        ]
+      },
+      {
+        id: "course-03",
+        title: "The Effects of Screen-Time: Recommendations and Alternatives",
+        provider: "Summit Professional Education",
+        startDate: "2024-06-19",
+        endDate: "2024-06-19",
+        format: "Online/Pre-Recorded",
+        category: "OT Service Delivery / Direct Practice",
+        hours: 1.0,
+        ceu: 0.1,
+        pdu: 1.0,
+        cycles: ["NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "Summit Faculty",
+        docs: [
+          { type: "Certificate", name: "The effects of screen time.pdf", source: "Google Drive" }
+        ]
+      },
+      {
+        id: "course-04",
+        title: "Solving the Handwriting Puzzle",
+        provider: "Summit Professional Education",
+        startDate: "2024-06-26",
+        endDate: "2024-06-26",
+        format: "Online/Pre-Recorded",
+        category: "OT Service Delivery / Direct Practice",
+        hours: 2.0,
+        ceu: 0.2,
+        pdu: 2.0,
+        cycles: ["NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "Summit Faculty",
+        docs: [
+          { type: "Certificate", name: "Solving the Handwriting Puzzle.pdf", source: "Google Drive" },
+          { type: "Resource", name: "Solving the Handwriting Puzzle.pdf", source: "Google Drive" }
+        ]
+      },
+      {
+        id: "course-05",
+        title: "Interventions to Support Successful Mealtime",
+        provider: "Summit Professional Education",
+        startDate: "2024-07-10",
+        endDate: "2024-07-10",
+        format: "Online/Pre-Recorded",
+        category: "OT Service Delivery / Direct Practice",
+        hours: 2.0,
+        ceu: 0.2,
+        pdu: 2.0,
+        cycles: ["NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "Summit Faculty",
+        docs: [
+          { type: "Certificate", name: "Interventions to Support Successful Mealtime.pdf", source: "Google Drive" },
+          { type: "Resource", name: "Sensory, Cognitive, and Motor Planning Interventions to Support Successful Mealtime.pdf", source: "Google Drive" }
+        ]
+      },
+      {
+        id: "course-06",
+        title: "Pediatric Behavioral Challenges",
+        provider: "Summit Professional Education",
+        startDate: "2024-08-04",
+        endDate: "2024-08-04",
+        format: "Online/Pre-Recorded",
+        category: "OT Service Delivery / Direct Practice",
+        hours: 1.0,
+        ceu: 0.1,
+        pdu: 1.0,
+        cycles: ["NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "Summit Faculty",
+        docs: [
+          { type: "Certificate", name: "Pediatric Behavioral Challenges Podcast.pdf", source: "Google Drive" }
+        ]
+      },
+      {
+        id: "course-07",
+        title: "Effective Strategies for Integrating Visual and Motor Learning",
+        provider: "Summit Professional Education",
+        startDate: "2024-10-16",
+        endDate: "2024-10-26",
+        format: "Online/Pre-Recorded",
+        category: "OT Service Delivery / Direct Practice",
+        hours: 6.0,
+        ceu: 0.6,
+        pdu: 6.0,
+        cycles: ["NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "Summit Faculty",
+        docs: [
+          { type: "Certificate", name: "Effective Strategies for Integrating Visual & Motor Learning.pdf", source: "Google Drive" },
+          { type: "Resource", name: "Effective Strategies for Integrating Visual and Motor Learning Slides.pdf", source: "Google Drive" }
+        ]
+      },
+      {
+        id: "course-08",
+        title: "Executive Functioning Skills: Strategies for Children with ADHD and SPD",
+        provider: "MedBridge",
+        startDate: "2024-10-17",
+        endDate: "2024-10-17",
+        format: "Online/Pre-Recorded",
+        category: "OT Service Delivery / Direct Practice",
+        hours: 1.5,
+        ceu: 0.15,
+        pdu: 1.5,
+        cycles: ["NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "MedBridge Faculty",
+        docs: [
+          { type: "Certificate", name: "Executive Functioning Skills strategies for children with ADHD and SPD.pdf", source: "Google Drive" },
+          { type: "Resource", name: "Executive Functioning Skills strategies for children with ADHD andSPD.pdf", source: "Google Drive" }
+        ]
+      },
+      {
+        id: "course-09",
+        title: "Evidence-Based Assessment and Treatment for School-Rehab Practice",
+        provider: "Summit Professional Education",
+        startDate: "2024-10-24",
+        endDate: "2024-10-24",
+        format: "Online/Pre-Recorded",
+        category: "OT Service Delivery / Direct Practice",
+        hours: 1.0,
+        ceu: 0.1,
+        pdu: 1.0,
+        cycles: ["NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "Summit Faculty",
+        docs: [
+          { type: "Certificate", name: "Evidence-Based Assessment and Treatment fro School Rehab Practice.pdf", source: "Google Drive" }
+        ]
+      },
+      {
+        id: "course-10",
+        title: "Children with ADHD and Self-Regulation Challenges",
+        provider: "Summit Professional Education",
+        startDate: "2024-10-25",
+        endDate: "2024-10-25",
+        format: "Online/Pre-Recorded",
+        category: "OT Service Delivery / Direct Practice",
+        hours: 6.0,
+        ceu: 0.6,
+        pdu: 6.0,
+        cycles: ["NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "Summit Faculty",
+        docs: [
+          { type: "Certificate", name: "Children with ADHD and Self-Regulation Challenges.pdf", source: "Google Drive" },
+          { type: "Resource", name: "Non-Medicated Interventions for Children with ADHD and Self Regulation Challenges.pdf", source: "Google Drive" }
+        ]
+      },
+      {
+        id: "course-11",
+        title: "A Holistic Approach to Stimming",
+        provider: "OccupationalTherapy.com",
+        startDate: "2024-10-28",
+        endDate: "2024-10-28",
+        format: "Online/Pre-Recorded",
+        category: "OT Service Delivery / Direct Practice",
+        hours: 1.0,
+        ceu: 0.1,
+        pdu: 1.0,
+        cycles: ["NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "OccupationalTherapy.com Presenter",
+        docs: [
+          { type: "Certificate", name: "A Holistic Approach to Stimming.pdf", source: "Google Drive" }
+        ]
+      },
+      {
+        id: "course-12",
+        title: "An Executive Functioning View of Poor Impulse Control, Motivation, and Self-Regulation",
+        provider: "Sensational Brain LLC",
+        startDate: "2024-11-08",
+        endDate: "2024-11-08",
+        format: "Online/Pre-Recorded",
+        category: "OT Service Delivery / Direct Practice",
+        hours: 2.0,
+        ceu: 0.2,
+        pdu: 2.0,
+        cycles: ["NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "Sensational Brain Faculty",
+        docs: [
+          { type: "Certificate", name: "An Executive Functioning View of Poor Impulse Control, Motivation, and Self-Regulation.pdf", source: "Google Drive" }
+        ]
+      },
+      {
+        id: "course-13",
+        title: "Push in Versus Pull-Out School Based Therapy",
+        provider: "Summit Professional Education",
+        startDate: "2026-06-16",
+        endDate: "2026-06-16",
+        format: "Online/Pre-Recorded",
+        category: "OT Service Delivery / Direct Practice",
+        hours: 1.0,
+        ceu: 0.1,
+        pdu: 1.0,
+        cycles: ["MN 24-26", "NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "Summit Faculty",
+        docs: [
+          { type: "Certificate", name: "Push In Vs. Pull Out CEU (6-16-26).pdf", source: "Google Drive" }
+        ]
+      },
+      {
+        id: "course-14",
+        title: "The Sensory and Sleep Connection",
+        provider: "Summit Professional Education",
+        startDate: "2026-07-22",
+        endDate: "2026-07-22",
+        format: "Online/Pre-Recorded",
+        category: "OT Service Delivery / Direct Practice",
+        hours: 2.0,
+        ceu: 0.2,
+        pdu: 2.0,
+        cycles: ["MN 24-26", "NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "Summit Faculty",
+        docs: [
+          { type: "Certificate", name: "Sensory and Sleep Connection.pdf", source: "Google Drive" }
+        ]
+      },
+      {
+        id: "course-15",
+        title: "Pediatric Behavioral Interventions",
+        provider: "Summit Professional Education",
+        startDate: "2026-09-15",
+        endDate: "2026-09-15",
+        format: "Online/Pre-Recorded",
+        category: "OT Service Delivery / Direct Practice",
+        hours: 2.0,
+        ceu: 0.2,
+        pdu: 2.0,
+        cycles: ["MN 24-26", "NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "Summit Faculty",
+        docs: [
+          { type: "Certificate", name: "Pediatric Behavioral Interventions.pdf", source: "Google Drive" }
+        ]
+      },
+      {
+        id: "course-16",
+        title: "Mini Practice Quiz: Pediatrics/Schools",
+        provider: "NBCOT",
+        startDate: "2026-10-13",
+        endDate: "2026-10-13",
+        format: "Online/Pre-Recorded",
+        category: "OT Service Delivery / Direct Practice",
+        hours: 0.5,
+        ceu: 0.05,
+        pdu: 0.5,
+        cycles: ["NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "NBCOT Navigator",
+        docs: []
+      },
+      {
+        id: "course-17",
+        title: "Children with Challenging Behaviors",
+        provider: "Summit Professional Education",
+        startDate: "2026-10-28",
+        endDate: "2026-10-29",
+        format: "Online/Pre-Recorded",
+        category: "OT Service Delivery / Direct Practice",
+        hours: 2.0,
+        ceu: 0.2,
+        pdu: 2.0,
+        cycles: ["MN 24-26", "NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "Summit Faculty",
+        docs: [
+          { type: "Certificate", name: "Children with Challenging Behaviors.pdf", source: "Google Drive" }
+        ]
+      },
+      {
+        id: "course-18",
+        title: "Minnesota School-Based OT/PT Institute",
+        provider: "MN School-Based OT/PT Institute",
+        startDate: "2026-11-02",
+        endDate: "2026-11-03",
+        format: "Live/In-Person",
+        category: "OT Service Delivery / Direct Practice",
+        hours: 12.0,
+        ceu: 1.2,
+        pdu: 12.0,
+        cycles: ["MN 24-26", "NBCOT 23-27"],
+        funding: "School Funding - Reimbursed",
+        instructor: "MDE / MN School-Based Institute",
+        docs: [
+          { type: "Certificate", name: "2026 MN OT PT Institute CEU Certificate.docx", source: "Google Drive" },
+          { type: "Resource", name: "From Diagnosis to Daily Life Down Syndrome Clinical Essentials and Therapy Tips.pdf", source: "Google Drive" },
+          { type: "Resource", name: "Universal Sensory Rooms in Schools.pdf", source: "Google Drive" },
+          { type: "Resource", name: "BUILDI~1.PDF", source: "Google Drive" }
+        ]
+      },
+      {
+        id: "course-19",
+        title: "Sensory Integration and Childhood Trauma",
+        provider: "Summit Professional Education",
+        startDate: "2026-11-05",
+        endDate: "2026-11-10",
+        format: "Online/Pre-Recorded",
+        category: "OT Service Delivery / Direct Practice",
+        hours: 2.0,
+        ceu: 0.2,
+        pdu: 2.0,
+        cycles: ["MN 24-26", "NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "Summit Faculty",
+        docs: [
+          { type: "Certificate", name: "Sensory Integration and Childhood Trauma.pdf", source: "Google Drive" },
+          { type: "Resource", name: "Sensory Integration and Childhood Trauma.pdf", source: "Google Drive" }
+        ]
+      },
+      {
+        id: "course-20",
+        title: "The Autistic Brain",
+        provider: "Summit Professional Education",
+        startDate: "2026-11-16",
+        endDate: "2026-11-17",
+        format: "Online/Pre-Recorded",
+        category: "OT Service Delivery / Direct Practice",
+        hours: 3.0,
+        ceu: 0.3,
+        pdu: 3.0,
+        cycles: ["MN 24-26", "NBCOT 23-27"],
+        funding: "Personal Funding",
+        instructor: "Summit Faculty",
+        docs: [
+          { type: "Certificate", name: "The Autistic Brain.pdf", source: "Google Drive" },
+          { type: "Resource", name: "The Autistic Brain.pdf", source: "Google Drive" }
+        ]
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 3. Application State & Firebase Firestore Initialization
+    // -----------------------------------------------------------------------
+    let state = {
+      courses: [],
+      nbcotCertNumber: localStorage.getItem("sadie_nbcot_cert_number") || "",
+      activeTab: "dashboard",
+      cycleFilter: "ALL",
+      searchQuery: "",
+      stagedDocs: [],
+      activeModalCourseId: null,
+      user: null,
+      useCloud: false
+    };
+
+    let db = null;
+    let auth = null;
+    const appId = typeof __app_id !== "undefined" ? __app_id : "sadie-ot-ceu-tracker";
+
+    // Sadie's Production Firebase Configuration (sadie-ot-ceu-tracker)
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBrVr5hUgu-9X5s6Mmr_LblNMnXxjeFvdk",
+      authDomain: "sadie-ot-ceu-tracker.firebaseapp.com",
+      projectId: "sadie-ot-ceu-tracker",
+      storageBucket: "sadie-ot-ceu-tracker.firebasestorage.app",
+      messagingSenderId: "12396486866",
+      appId: "1:12396486866:web:a83cb74d214c5a5bbf8d0b"
+    };
+
+    async function initFirebaseAndData() {
+      const syncBadge = document.getElementById("sync-badge");
+      const syncText = document.getElementById("sync-status-text");
+
+      try {
+        const firebaseConfig =
+          typeof __firebase_config !== "undefined" && __firebase_config
+            ? JSON.parse(__firebase_config)
+            : DEFAULT_FIREBASE_CONFIG;
+
+        if (firebaseConfig && firebaseConfig.apiKey) {
+          const app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+
+          // Authenticate FIRST and await before querying Firestore
+          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          state.user = auth.currentUser;
+          if (state.user) {
+            state.useCloud = true;
+            syncBadge.classList.remove("hidden");
+            syncText.textContent = "Cloud Synced";
+            await seedAndSubscribeFirestore(state.user.uid);
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn("Running in standalone prototype mode (Firebase connection unavailable):", err);
+      }
+
+      // Standalone fallback if offline or Firebase rules/auth aren't enabled yet
+      state.courses = JSON.parse(JSON.stringify(INITIAL_COURSES));
+      syncBadge.classList.remove("hidden");
+      syncText.textContent = "Offline / Local Mode";
+      renderAll();
+    }
+
+    async function seedAndSubscribeFirestore(userId) {
+      if (!state.user || !db) return;
+
+      // RULE 1: Strict private user paths
+      const coursesCol = collection(db, "artifacts", appId, "users", userId, "courses");
+
+      // Check if empty on first load; pre-populate Sadie's 20 courses
+      const snap = await getDocs(coursesCol);
+      if (snap.empty) {
+        for (const course of INITIAL_COURSES) {
+          await setDoc(doc(coursesCol, course.id), course);
+        }
+      }
+
+      // RULE 2: Simple collection queries without compound orderBy/where; sort in JS memory
+      onSnapshot(
+        coursesCol,
+        (snapshot) => {
+          const items = [];
+          snapshot.forEach((docSnap) => {
+            items.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          state.courses = items;
+          renderAll();
+        },
+        (error) => {
+          console.error("Firestore courses listener error:", error);
+          showToast("Cloud sync warning: viewing cached session data.", "amber");
+        }
+      );
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. Persistence Helpers (Firestore + In-Memory Sync)
+    // -----------------------------------------------------------------------
+    async function saveCourseRecord(courseObj) {
+      if (state.useCloud && state.user && db) {
+        const ref = doc(db, "artifacts", appId, "users", state.user.uid, "courses", courseObj.id);
+        await setDoc(ref, courseObj);
+      } else {
+        const idx = state.courses.findIndex((c) => c.id === courseObj.id);
+        if (idx >= 0) state.courses[idx] = courseObj;
+        else state.courses.push(courseObj);
+        renderAll();
+      }
+    }
+
+    async function deleteCourseRecord(courseId) {
+      if (state.useCloud && state.user && db) {
+        const ref = doc(db, "artifacts", appId, "users", state.user.uid, "courses", courseId);
+        await deleteDoc(ref);
+      } else {
+        state.courses = state.courses.filter((c) => c.id !== courseId);
+        renderAll();
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. Calculations & Dashboard Rendering
+    // -----------------------------------------------------------------------
+    function formatNum(n, decimals = 2) {
+      const rounded = Math.round(n * 1000) / 1000;
+      return Number.isInteger(rounded) ? rounded.toFixed(1) : rounded.toFixed(decimals).replace(/\.?0+$/, "");
+    }
+
+    function updateDashboardMetrics() {
+      // Calculate totals across all cycles from logged courses
+      let mn24Hours = 0;
+      let mn24DirectHours = 0;
+      let mn26Hours = 0;
+      let nbcotPdus = 0;
+
+      state.courses.forEach((c) => {
+        const cycles = Array.isArray(c.cycles) ? c.cycles : [];
+        const hrs = Number(c.hours) || 0;
+        const pdu = Number(c.pdu) || hrs;
+        if (cycles.includes("MN 24-26")) {
+          mn24Hours += hrs;
+          if ((c.category || "").includes("Direct Practice")) {
+            mn24DirectHours += hrs;
+          }
+        }
+        if (cycles.includes("MN 26-28")) {
+          mn26Hours += hrs;
+        }
+        if (cycles.includes("NBCOT 23-27")) {
+          nbcotPdus += pdu;
+        }
+      });
+
+      const circumference = 251.2;
+
+      // 1. Active MN License Card (2026–2028 Cycle, Goal: 24.0 hrs / 2.4 CEUs, Due Nov 30, 2028)
+      const mnGoal = 24.0;
+      const mn26Pct = Math.max(0, Math.round((mn26Hours / mnGoal) * 100));
+      const mn26Ceu = mn26Hours * 0.1;
+
+      document.getElementById("mn26-hours-val").textContent = mn26Hours.toFixed(1);
+      document.getElementById("mn26-ceu-val").textContent = `${mn26Ceu.toFixed(2)} CEUs`;
+      document.getElementById("mn26-percent-label").textContent = `${mn26Pct}%`;
+
+      const mn26Pill = document.getElementById("mn26-status-pill");
+      if (mn26Hours >= mnGoal) {
+        mn26Pill.textContent = `${mn26Pct}% Complete`;
+        mn26Pill.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 shrink-0";
+      } else {
+        mn26Pill.textContent = `${(mnGoal - mn26Hours).toFixed(1)} hrs left`;
+        mn26Pill.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 shrink-0";
+      }
+
+      const mn26Offset = circumference - (Math.min(100, mn26Pct) / 100) * circumference;
+      document.getElementById("mn26-progress-ring").style.strokeDashoffset = mn26Offset;
+
+      const mnDue = new Date("2028-11-30T23:59:59");
+      const now = new Date();
+      const mnDiffDays = Math.max(0, Math.ceil((mnDue - now) / (1000 * 60 * 60 * 24)));
+      document.getElementById("mn26-countdown").textContent = `Nov 30, 2028 (${mnDiffDays}d)`;
+
+      // 2. Completed MN License Card (2024–2026 Cycle, Goal: 24.0 hrs / 2.4 CEUs)
+      const mnPct = Math.max(0, Math.round((mn24Hours / mnGoal) * 100));
+      const mnCeu = mn24Hours * 0.1;
+      const directPct = mn24Hours > 0 ? Math.round((mn24DirectHours / mn24Hours) * 100) : 0;
+
+      document.getElementById("mn-hours-val").textContent = mn24Hours.toFixed(1);
+      document.getElementById("mn-ceu-val").textContent = `${mnCeu.toFixed(2)} CEUs`;
+      document.getElementById("mn-percent-label").textContent = `${mnPct}%`;
+      document.getElementById("mn-direct-val").textContent = `${mn24DirectHours.toFixed(1)} hrs (${directPct}%)`;
+
+      const mnPill = document.getElementById("mn-status-pill");
+      if (mn24Hours >= mnGoal) {
+        mnPill.textContent = `${mnPct}% Complete`;
+        mnPill.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 shrink-0";
+      } else {
+        mnPill.textContent = `${(mnGoal - mn24Hours).toFixed(1)} hrs left`;
+        mnPill.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 shrink-0";
+      }
+
+      const mnOffset = circumference - (Math.min(100, mnPct) / 100) * circumference;
+      document.getElementById("mn-progress-ring").style.strokeDashoffset = mnOffset;
+
+      // 3. NBCOT Card (Goal: 36.0 PDUs, Due: March 31, 2027)
+      const nbcotGoal = 36.0;
+      const nbcotPct = Math.max(0, Math.round((nbcotPdus / nbcotGoal) * 100));
+      const surplus = nbcotPdus - nbcotGoal;
+
+      document.getElementById("nbcot-pdu-val").textContent = formatNum(nbcotPdus, 2);
+      document.getElementById("nbcot-percent-label").textContent = `${nbcotPct}%`;
+      document.getElementById("nbcot-surplus-val").textContent =
+        surplus >= 0 ? `+${formatNum(surplus, 2)} PDUs` : `${formatNum(Math.abs(surplus), 2)} PDUs needed`;
+
+      const nbcotPill = document.getElementById("nbcot-status-pill");
+      if (nbcotPdus >= nbcotGoal) {
+        nbcotPill.textContent = `${nbcotPct}% Complete`;
+        nbcotPill.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 shrink-0";
+      } else {
+        nbcotPill.textContent = `${formatNum(nbcotGoal - nbcotPdus, 2)} PDUs left`;
+        nbcotPill.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 shrink-0";
+      }
+
+      const nbcotOffset = circumference - (Math.min(100, nbcotPct) / 100) * circumference;
+      document.getElementById("nbcot-progress-ring").style.strokeDashoffset = nbcotOffset;
+
+      // Dynamic days remaining until March 31, 2027
+      const due = new Date("2027-03-31T23:59:59");
+      const diffDays = Math.max(0, Math.ceil((due - now) / (1000 * 60 * 60 * 24)));
+      document.getElementById("nbcot-countdown").textContent = `${diffDays} Days Left`;
+    }
+
+    function renderCourseList() {
+      const container = document.getElementById("course-list-container");
+      const query = state.searchQuery.trim().toLowerCase();
+
+      // Sort reverse chronologically by endDate
+      const sorted = [...state.courses].sort((a, b) => (b.endDate || "").localeCompare(a.endDate || ""));
+
+      const filtered = sorted.filter((c) => {
+        const matchesCycle = state.cycleFilter === "ALL" || (c.cycles || []).includes(state.cycleFilter);
+        const matchesQuery =
+          !query ||
+          (c.title || "").toLowerCase().includes(query) ||
+          (c.provider || "").toLowerCase().includes(query) ||
+          (c.funding || "").toLowerCase().includes(query);
+        return matchesCycle && matchesQuery;
+      });
+
+      document.getElementById("course-count-badge").textContent = `${filtered.length} ${filtered.length === 1 ? "Entry" : "Entries"}`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="p-10 text-center">
+            <p class="text-sm font-semibold text-slate-700">No courses match your current filter.</p>
+            <p class="text-xs text-slate-400 mt-1">Try switching cycles or logging a new course.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((c) => {
+          const docs = Array.isArray(c.docs) ? c.docs : [];
+          const certCount = docs.filter((d) => d.type === "Certificate").length;
+          const resCount = docs.filter((d) => d.type === "Resource").length;
+          const recCount = docs.filter((d) => d.type === "Receipt").length;
+
+          const dateLabel =
+            c.startDate && c.startDate !== c.endDate
+              ? `${formatDisplayDate(c.startDate)} – ${formatDisplayDate(c.endDate)}`
+              : formatDisplayDate(c.endDate);
+
+          const cycleBadges = (c.cycles || [])
+            .map((cyc) => {
+              const isMn = cyc.startsWith("MN");
+              return `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${
+                isMn ? "bg-teal-50 text-teal-800 border border-teal-200/80" : "bg-sage-100 text-sage-800 border border-sage-200/80"
+              }">${cyc}</span>`;
+            })
+            .join("");
+
+          return `
+            <div class="p-4 sm:p-5 hover:bg-slate-50/80 transition-colors">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <!-- Left: Title, Provider, Meta -->
+                <div class="space-y-1.5 min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-bold text-teal-700">${escapeHtml(c.provider)}</span>
+                    <span class="text-slate-300">&bull;</span>
+                    <span class="text-xs text-slate-500">${dateLabel}</span>
+                    <span class="text-slate-300 hidden sm:inline">&bull;</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium">${escapeHtml(c.format || "Online")}</span>
+                    ${
+                      c.funding && c.funding.includes("Reimbursed")
+                        ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-medium">School Reimbursed</span>`
+                        : ""
+                    }
+                  </div>
+
+                  <h4 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${escapeHtml(c.title)}</h4>
+
+                  <!-- Audit Attachment Badges & Cycle Tags -->
+                  <div class="flex flex-wrap items-center gap-2 pt-1">
+                    ${cycleBadges}
+
+                    <button data-open-docs="${c.id}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
+            docs.length > 0
+              ? "bg-emerald-50/80 text-emerald-800 border-emerald-200 hover:bg-emerald-100"
+              : "bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100"
+          }">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.375 12.739l-7.693 7.693a4.5 4.5 0 01-6.364-6.364l10.94-10.94A3 3 0 1119.5 7.372L8.552 18.32m.009-.01l-.01.01m5.699-9.941l-7.81 7.81a1.5 1.5 0 002.112 2.13" /></svg>
+                      <span>
+                        ${
+                          docs.length === 0
+                            ? "Attach Proof (0 Docs)"
+                            : [
+                                certCount ? `${certCount} Cert` : "",
+                                resCount ? `${resCount} Resource${resCount > 1 ? "s" : ""}` : "",
+                                recCount ? `${recCount} Receipt` : ""
+                              ]
+                                .filter(Boolean)
+                                .join(" • ")
+                        }
+                      </span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Right: Units Pill & Edit/Delete Actions -->
+                <div class="flex items-center justify-between lg:justify-end gap-3 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100 shrink-0">
+                  <div class="bg-slate-100/90 px-3 py-1.5 rounded-xl text-left lg:text-right">
+                    <p class="text-sm font-extrabold text-slate-900">${formatNum(c.hours, 2)} hrs</p>
+                    <p class="text-[11px] font-semibold text-slate-500">${formatNum(c.ceu, 3)} CEU &bull; ${formatNum(c.pdu, 2)} PDU</p>
+                  </div>
+
+                  <div class="flex items-center gap-1">
+                    <button data-edit-course="${c.id}" title="Edit Course" class="p-2 rounded-xl text-slate-500 hover:text-teal-700 hover:bg-teal-50 transition-colors">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" /></svg>
+                    </button>
+                    <button data-delete-course="${c.id}" title="Delete Course" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" /></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderAdjustmentsLedger() {
+      const list = document.getElementById("adjustments-ledger-list");
+      document.getElementById("adj-count-badge").textContent = `${state.adjustments.length} ${state.adjustments.length === 1 ? "Entry" : "Entries"}`;
+
+      if (state.adjustments.length === 0) {
+        list.innerHTML = `
+          <div class="rounded-xl border border-dashed border-slate-200 p-6 text-center text-xs text-slate-500">
+            No manual adjustments or non-course credits recorded yet. Your 20 logged courses currently fulfill 100% of your MN License and 103% of your NBCOT requirements.
+          </div>
+        `;
+        return;
+      }
+
+      const sorted = [...state.adjustments].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      list.innerHTML = sorted
+        .map((a) => {
+          const hrs = Number(a.hours) || 0;
+          const sign = hrs >= 0 ? "+" : "";
+          const badgeColor = hrs >= 0 ? "bg-emerald-50 text-emerald-800 border-emerald-200" : "bg-rose-50 text-rose-800 border-rose-200";
+          const cycleTags = (a.cycles || [])
+            .map((cyc) => `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-white border border-slate-200 text-slate-600">${escapeHtml(cyc)}</span>`)
+            .join("");
+
+          return `
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-bold text-slate-900">${escapeHtml(a.type)}</span>
+                  <span class="text-xs text-slate-500">&bull; ${formatDisplayDate(a.date)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${badgeColor}">${sign}${formatNum(hrs, 2)} hrs (${sign}${formatNum(hrs * 0.1, 3)} CEU / ${sign}${formatNum(hrs, 2)} PDU)</span>
+                </div>
+                <p class="text-xs text-slate-600">${escapeHtml(a.notes)}</p>
+                <div class="flex flex-wrap items-center gap-1.5 pt-1">${cycleTags}</div>
+              </div>
+              <button data-delete-adj="${a.id}" title="Delete Adjustment" class="self-end sm:self-center p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" /></svg>
+              </button>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderAll() {
+      updateDashboardMetrics();
+      renderCourseList();
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. Tab Navigation & Interactive Controls
+    // -----------------------------------------------------------------------
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ["dashboard", "log-course"].forEach((t) => {
+        const view = document.getElementById(`view-${t}`);
+        if (view) {
+          if (t === tabName) view.classList.remove("hidden");
+          else view.classList.add("hidden");
+        }
+      });
+
+      // Update Mobile Nav styling
+      document.querySelectorAll(".nav-tab-mobile").forEach((btn) => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add("text-teal-700", "font-bold");
+          btn.classList.remove("text-slate-500", "font-medium");
+        } else {
+          btn.classList.remove("text-teal-700", "font-bold");
+          btn.classList.add("text-slate-500", "font-medium");
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.tab === "log-course" && !document.getElementById("edit-course-id").value) {
+          resetCourseForm();
+        }
+        switchTab(btn.dataset.tab);
+      });
+    });
+
+    // Cycle Filter Buttons & Quick Links
+    function setCycleFilter(cycle) {
+      state.cycleFilter = cycle;
+      document.querySelectorAll(".cycle-filter-btn").forEach((b) => {
+        if (b.dataset.cycle === cycle) {
+          b.className = "cycle-filter-btn px-3 py-1.5 rounded-lg bg-white text-teal-800 shadow-2xs whitespace-nowrap";
+        } else {
+          b.className = "cycle-filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 whitespace-nowrap";
+        }
+      });
+      renderCourseList();
+    }
+
+    document.querySelectorAll(".cycle-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setCycleFilter(btn.dataset.cycle));
+    });
+
+    document.querySelectorAll(".quick-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setCycleFilter(btn.dataset.filterCycle);
+        document.getElementById("course-list-container").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    document.getElementById("search-courses").addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      renderCourseList();
+    });
+
+    // -----------------------------------------------------------------------
+    // 7. Course Form, Live Calculator & Attachments
+    // -----------------------------------------------------------------------
+    function updateLiveCalculator() {
+      const hrs = parseFloat(document.getElementById("course-hours").value) || 0;
+      const bonus = document.getElementById("nbcot-bonus-toggle").checked;
+      const ceu = hrs * 0.1;
+      const pdu = bonus ? hrs * 1.25 : hrs;
+
+      document.getElementById("calc-ceu-output").textContent = `${formatNum(ceu, 3)} CEU`;
+      document.getElementById("calc-pdu-output").textContent = `${formatNum(pdu, 2)} PDU`;
+      document.getElementById("calc-pdu-rate").textContent = bonus ? "1.25 PDU / hr (Assessment)" : "1.0 PDU / hr";
+    }
+
+    document.getElementById("course-hours").addEventListener("input", updateLiveCalculator);
+    document.getElementById("nbcot-bonus-toggle").addEventListener("change", updateLiveCalculator);
+
+    function renderStagedDocs() {
+      const container = document.getElementById("staged-docs-list");
+      if (state.stagedDocs.length === 0) {
+        container.innerHTML = `<p class="text-[11px] text-slate-400 italic">No documents attached yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = state.stagedDocs
+        .map(
+          (docItem, idx) => `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${
+                docItem.type === "Certificate"
+                  ? "bg-teal-100 text-teal-800"
+                  : docItem.type === "Resource"
+                  ? "bg-sage-100 text-sage-800"
+                  : "bg-amber-100 text-amber-800"
+              }">${escapeHtml(docItem.type)}</span>
+              <span class="font-medium text-slate-800 truncate">${escapeHtml(docItem.name)}</span>
+              <span class="text-[10px] text-slate-400 shrink-0">(${escapeHtml(docItem.source || "Local")})</span>
+            </div>
+            <button type="button" data-remove-staged="${idx}" class="text-slate-400 hover:text-rose-600 p-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+          </div>
+        `
+        )
+        .join("");
+
+      container.querySelectorAll("[data-remove-staged]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.stagedDocs.splice(Number(btn.dataset.removeStaged), 1);
+          renderStagedDocs();
+        });
+      });
+    }
+
+    // Drag-and-drop & file picker handling
+    const dropZone = document.getElementById("drop-zone");
+    const fileInput = document.getElementById("doc-file-input");
+
+    dropZone.addEventListener("click", () => fileInput.click());
+    dropZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropZone.classList.add("border-teal-500", "bg-teal-50/40");
+    });
+    dropZone.addEventListener("dragleave", () => {
+      dropZone.classList.remove("border-teal-500", "bg-teal-50/40");
+    });
+    dropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropZone.classList.remove("border-teal-500", "bg-teal-50/40");
+      handleSelectedFiles(e.dataTransfer.files);
+    });
+    fileInput.addEventListener("change", (e) => {
+      handleSelectedFiles(e.target.files);
+      fileInput.value = "";
+    });
+
+    function handleSelectedFiles(fileList) {
+      const selectedType = document.getElementById("manual-doc-type").value;
+      Array.from(fileList).forEach((file) => {
+        const inferredType = file.name.toLowerCase().includes("cert")
+          ? "Certificate"
+          : file.name.toLowerCase().includes("receipt")
+          ? "Receipt"
+          : selectedType;
+        state.stagedDocs.push({
+          type: inferredType,
+          name: file.name,
+          source: "Local Upload",
+          sizeKb: Math.max(1, Math.round(file.size / 1024))
+        });
+      });
+      renderStagedDocs();
+      showToast(`Attached ${fileList.length} document(s) to course entry.`, "teal");
+    }
+
+    document.getElementById("btn-add-doc-ref").addEventListener("click", () => {
+      const nameInput = document.getElementById("manual-doc-name");
+      const typeSelect = document.getElementById("manual-doc-type");
+      const val = nameInput.value.trim();
+      if (!val) {
+        showToast("Enter a Drive filename or link first.", "amber");
+        return;
+      }
+      state.stagedDocs.push({
+        type: typeSelect.value,
+        name: val,
+        source: "Google Drive"
+      });
+      nameInput.value = "";
+      renderStagedDocs();
+    });
+
+    function resetCourseForm() {
+      document.getElementById("course-form").reset();
+      document.getElementById("edit-course-id").value = "";
+      document.getElementById("form-heading").textContent = "Log Course & Audit Documentation";
+      document.getElementById("submit-course-label").textContent = "Save Course & Units";
+      document.getElementById("course-hours").value = "2.0";
+      document.getElementById("course-end-date").value = new Date().toISOString().split("T")[0];
+      state.stagedDocs = [];
+      renderStagedDocs();
+      updateLiveCalculator();
+    }
+
+    document.getElementById("btn-reset-course-form").addEventListener("click", resetCourseForm);
+
+    document.getElementById("course-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const checkedCycles = Array.from(document.querySelectorAll('input[name="cycles"]:checked')).map((el) => el.value);
+      if (checkedCycles.length === 0) {
+        showToast("Please select at least one renewal cycle.", "amber");
+        return;
+      }
+
+      const hrs = parseFloat(document.getElementById("course-hours").value) || 0;
+      const bonus = document.getElementById("nbcot-bonus-toggle").checked;
+      const existingId = document.getElementById("edit-course-id").value;
+      const startDate = document.getElementById("course-start-date").value;
+      const endDate = document.getElementById("course-end-date").value;
+
+      const courseObj = {
+        id: existingId || `course-${Date.now()}`,
+        title: document.getElementById("course-title").value.trim(),
+        provider: document.getElementById("course-provider").value.trim(),
+        format: document.getElementById("course-format").value,
+        startDate: startDate || endDate,
+        endDate: endDate,
+        category: document.getElementById("course-category").value,
+        funding: document.getElementById("course-funding").value,
+        instructor: document.getElementById("course-instructor").value.trim(),
+        hours: hrs,
+        ceu: Math.round(hrs * 0.1 * 1000) / 1000,
+        pdu: Math.round((bonus ? hrs * 1.25 : hrs) * 100) / 100,
+        cycles: checkedCycles,
+        docs: [...state.stagedDocs]
+      };
+
+      await saveCourseRecord(courseObj);
+      resetCourseForm();
+      switchTab("dashboard");
+      showToast(existingId ? "Course updated successfully!" : "New course & units logged!", "teal");
+    });
+
+    // -----------------------------------------------------------------------
+    // 8. Course List Delegated Events (Edit, Delete, Inspect Docs)
+    // -----------------------------------------------------------------------
+    document.getElementById("course-list-container").addEventListener("click", (e) => {
+      const docBtn = e.target.closest("[data-open-docs]");
+      if (docBtn) {
+        openDocModal(docBtn.dataset.openDocs);
+        return;
+      }
+
+      const editBtn = e.target.closest("[data-edit-course]");
+      if (editBtn) {
+        const course = state.courses.find((c) => c.id === editBtn.dataset.editCourse);
+        if (!course) return;
+        document.getElementById("edit-course-id").value = course.id;
+        document.getElementById("form-heading").textContent = "Edit Course & Audit Documentation";
+        document.getElementById("submit-course-label").textContent = "Update Course";
+        document.getElementById("course-hours").value = course.hours;
+        document.getElementById("nbcot-bonus-toggle").checked = course.pdu > course.hours;
+        document.getElementById("course-title").value = course.title;
+        document.getElementById("course-provider").value = course.provider;
+        document.getElementById("course-format").value = course.format || "Online/Pre-Recorded";
+        document.getElementById("course-start-date").value = course.startDate || "";
+        document.getElementById("course-end-date").value = course.endDate || "";
+        document.getElementById("course-category").value = course.category || "OT Service Delivery / Direct Practice";
+        document.getElementById("course-funding").value = course.funding || "Personal Funding";
+        document.getElementById("course-instructor").value = course.instructor || "";
+
+        document.querySelectorAll('input[name="cycles"]').forEach((cb) => {
+          cb.checked = (course.cycles || []).includes(cb.value);
+        });
+
+        state.stagedDocs = Array.isArray(course.docs) ? JSON.parse(JSON.stringify(course.docs)) : [];
+        renderStagedDocs();
+        updateLiveCalculator();
+        switchTab("log-course");
+        return;
+      }
+
+      const delBtn = e.target.closest("[data-delete-course]");
+      if (delBtn) {
+        const course = state.courses.find((c) => c.id === delBtn.dataset.deleteCourse);
+        if (!course) return;
+        openConfirmModal("Delete Course Entry?", `Remove "${course.title}" (${course.hours} hrs) from your tracker?`, async () => {
+          await deleteCourseRecord(course.id);
+          showToast("Course removed from tracker.", "slate");
+        });
+      }
+    });
+
+    // -----------------------------------------------------------------------
+    // 9. Audit Document Modal Logic
+    // -----------------------------------------------------------------------
+    // 10. Audit Document Modal Logic
+    // -----------------------------------------------------------------------
+    function openDocModal(courseId) {
+      state.activeModalCourseId = courseId;
+      const course = state.courses.find((c) => c.id === courseId);
+      if (!course) return;
+
+      document.getElementById("doc-modal-title").textContent = course.title;
+      renderDocModalList(course);
+      document.getElementById("doc-modal").classList.remove("hidden");
+    }
+
+    function renderDocModalList(course) {
+      const list = document.getElementById("doc-modal-list");
+      const docs = Array.isArray(course.docs) ? course.docs : [];
+
+      if (docs.length === 0) {
+        list.innerHTML = `
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+            No certificate or slides attached yet for this entry. Use the picker below to attach audit proof.
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = docs
+        .map(
+          (d, idx) => `
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold ${
+                  d.type === "Certificate"
+                    ? "bg-teal-100 text-teal-800"
+                    : d.type === "Resource"
+                    ? "bg-sage-100 text-sage-800"
+                    : "bg-amber-100 text-amber-800"
+                }">${escapeHtml(d.type)}</span>
+                <span class="text-[11px] text-slate-400">${escapeHtml(d.source || "Google Drive")}</span>
+              </div>
+              <p class="text-xs font-semibold text-slate-900 mt-1 break-all">${escapeHtml(d.name)}</p>
+            </div>
+            <button data-remove-modal-doc="${idx}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 shrink-0" title="Remove Attachment">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+          </div>
+        `
+        )
+        .join("");
+
+      list.querySelectorAll("[data-remove-modal-doc]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const updatedCourse = { ...course, docs: [...docs] };
+          updatedCourse.docs.splice(Number(btn.dataset.removeModalDoc), 1);
+          await saveCourseRecord(updatedCourse);
+          renderDocModalList(updatedCourse);
+          showToast("Attachment removed.", "slate");
+        });
+      });
+    }
+
+    document.getElementById("quick-doc-file").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file || !state.activeModalCourseId) return;
+      const course = state.courses.find((c) => c.id === state.activeModalCourseId);
+      if (!course) return;
+
+      const docType = document.getElementById("quick-doc-type").value;
+      const updatedCourse = {
+        ...course,
+        docs: [
+          ...(course.docs || []),
+          {
+            type: docType,
+            name: file.name,
+            source: "Local Upload"
+          }
+        ]
+      };
+      await saveCourseRecord(updatedCourse);
+      renderDocModalList(updatedCourse);
+      e.target.value = "";
+      showToast("Audit document attached!", "teal");
+    });
+
+    ["btn-close-doc-modal", "btn-done-doc-modal"].forEach((id) => {
+      document.getElementById(id).addEventListener("click", () => {
+        document.getElementById("doc-modal").classList.add("hidden");
+        state.activeModalCourseId = null;
+      });
+    });
+
+    // -----------------------------------------------------------------------
+    // 11. CSV Export for MN Board Continuing Education Recording Form
+    // -----------------------------------------------------------------------
+    function exportAuditCsv() {
+      const headers = [
+        "Credential Holder",
+        "MN License #",
+        "NBCOT OTR Cert #",
+        "NPI #",
+        "Course / Activity Title",
+        "Approved Provider",
+        "Start Date",
+        "Completion Date",
+        "Format",
+        "Category",
+        "Contact Hours",
+        "MN CEUs (0.1/hr)",
+        "NBCOT PDUs",
+        "Applicable Cycles",
+        "Funding Status",
+        "Audit Documentation Files"
+      ];
+
+      const rows = state.courses.map((c) => [
+        "Sadie Knowlan, OTR/L",
+        "107141",
+        "489561",
+        "1629768874",
+        c.title,
+        c.provider,
+        c.startDate || c.endDate,
+        c.endDate,
+        c.format || "Online/Pre-Recorded",
+        c.category || "OT Service Delivery / Direct Practice",
+        c.hours,
+        c.ceu,
+        c.pdu,
+        (c.cycles || []).join("; "),
+        c.funding || "Personal Funding",
+        (c.docs || []).map((d) => `[${d.type}] ${d.name}`).join(" | ") || "None"
+      ]);
+
+      const csvContent =
+        "data:text/csv;charset=utf-8," +
+        [headers, ...rows]
+          .map((row) => row.map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
+          .join("\n");
+
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", `Sadie_Knowlan_MN107141_NBCOT489561_Audit_Log_${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast("Downloaded MN Board & NBCOT (#489561) Audit CSV!", "teal");
+    }
+
+    document.getElementById("btn-export-csv").addEventListener("click", exportAuditCsv);
+    document.getElementById("btn-banner-export-csv").addEventListener("click", exportAuditCsv);
+
+    // -----------------------------------------------------------------------
+    // 12. Deploy / PWA Install Drawer & Clipboard Helpers
+    // -----------------------------------------------------------------------
+    function openDeployModal() {
+      document.getElementById("deploy-modal").classList.remove("hidden");
+    }
+
+    document.getElementById("btn-open-deploy").addEventListener("click", openDeployModal);
+    document.getElementById("btn-trigger-install").addEventListener("click", openDeployModal);
+    document.getElementById("btn-dismiss-banner").addEventListener("click", () => {
+      document.getElementById("pwa-install-banner").classList.add("hidden");
+    });
+    document.getElementById("btn-close-deploy").addEventListener("click", () => {
+      document.getElementById("deploy-modal").classList.add("hidden");
+    });
+
+    document.getElementById("btn-native-pwa-prompt").addEventListener("click", async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+      }
+    });
+
+    function copyTextFallback(text, successMsg) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg, "teal");
+      } catch (err) {
+        showToast("Unable to copy automatically.", "amber");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    document.getElementById("btn-copy-cli").addEventListener("click", () => {
+      copyTextFallback(document.getElementById("firebase-cli-snippet").textContent, "Firebase CLI commands copied!");
+    });
+
+    document.getElementById("btn-copy-config").addEventListener("click", () => {
+      copyTextFallback(document.getElementById("firebase-config-snippet").textContent, "Firebase config template copied!");
+    });
+
+    document.getElementById("btn-reseed-data").addEventListener("click", () => {
+      openConfirmModal(
+        "Restore Baseline Tracker Data?",
+        "This will restore all 20 original courses from your Continuing Education Tracker sheet.",
+        async () => {
+          for (const course of INITIAL_COURSES) {
+            await saveCourseRecord(course);
+          }
+          document.getElementById("deploy-modal").classList.add("hidden");
+          showToast("Baseline 20 courses restored!", "teal");
+        }
+      );
+    });
+
+    // -----------------------------------------------------------------------
+    // 13. Custom Confirm Modal & Toast System (Zero window.alert/confirm)
+    // -----------------------------------------------------------------------
+    let confirmCallback = null;
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById("confirm-title").textContent = title;
+      document.getElementById("confirm-message").textContent = message;
+      confirmCallback = onConfirm;
+      document.getElementById("confirm-modal").classList.remove("hidden");
+    }
+
+    document.getElementById("btn-confirm-cancel").addEventListener("click", () => {
+      document.getElementById("confirm-modal").classList.add("hidden");
+      confirmCallback = null;
+    });
+
+    document.getElementById("btn-confirm-ok").addEventListener("click", async () => {
+      document.getElementById("confirm-modal").classList.add("hidden");
+      if (confirmCallback) await confirmCallback();
+      confirmCallback = null;
+    });
+
+    function showToast(message, tone = "teal") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colors =
+        tone === "amber"
+          ? "bg-amber-900 text-amber-50 border-amber-700"
+          : tone === "slate"
+          ? "bg-slate-800 text-white border-slate-700"
+          : "bg-teal-900 text-white border-teal-700";
+
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs font-semibold flex items-center justify-between gap-3 transition-all ${colors}`;
+      toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(-6px)";
+        setTimeout(() => toast.remove(), 250);
+      }, 3200);
+    }
+
+    // -----------------------------------------------------------------------
+    // 14. Utility Helpers
+    // -----------------------------------------------------------------------
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatDisplayDate(isoDate) {
+      if (!isoDate) return "";
+      const parts = isoDate.split("-");
+      if (parts.length !== 3) return isoDate;
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const m = months[parseInt(parts[1], 10) - 1] || parts[1];
+      return `${m} ${parseInt(parts[2], 10)}, ${parts[0]}`;
+    }
+
+    // Boot Application
+    window.addEventListener("load", () => {
+      resetCourseForm();
+      initFirebaseAndData();
+    });
+  </script>
+</body>
+</html>
