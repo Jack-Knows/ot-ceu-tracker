@@ -142,7 +142,7 @@
           </button>
         </div>
 
-        <button id="btn-export-csv" title="Export MN Board Audit CSV" class="p-2 sm:px-3 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-2xs">
+        <button id="btn-export-csv" title="Export MN Board Audit CSV" class="hidden p-2 sm:px-3 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold items-center gap-1.5 transition-colors shadow-2xs">
           <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
           <span class="hidden sm:inline">Audit CSV</span>
         </button>
@@ -154,48 +154,63 @@
     </div>
   </header>
 
-  <!-- Main Content Area -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-safe">
+  <!-- ===================================================================== -->
+  <!-- SIGN-IN GATE (Shown before authentication)                            -->
+  <!-- ===================================================================== -->
+  <section id="auth-gate-screen" class="flex-1 flex items-center justify-center px-4 py-12">
+    <div class="max-w-md w-full bg-white rounded-3xl border border-slate-200/90 p-7 sm:p-9 shadow-sm text-center space-y-6">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-600 to-sage-700 flex items-center justify-center text-white mx-auto shadow-md">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+        </svg>
+      </div>
+
+      <div class="space-y-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-teal-50 text-teal-800 border border-teal-200">
+          Private Credential &amp; CEU Vault
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">OT CEU &amp; PDU Audit Tracker</h2>
+        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+          Sign in with your authorized Google account (<strong class="text-slate-700">sadie.knowlan@gmail.com</strong>) to view your MN License #107141 &amp; NBCOT #489561 dashboard, audit certificates, and synced Firestore records.
+        </p>
+      </div>
+
+      <div class="pt-1 space-y-3">
+        <button id="btn-gate-google-signin" type="button" class="w-full py-3.5 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm flex items-center justify-center gap-3 shadow-sm transition-all cursor-pointer">
+          <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+              <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.05 21.2 7.24 24 12 24Z"/>
+              <path fill="#FBBC05" d="M5.02 14.03c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.17H1.01C.37 7.45 0 8.88 0 10.39s.37 2.94 1.01 4.22l4.01-3.14Z"/>
+              <path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.01 6.83l4.01 3.14c.98-2.95 3.73-5.22 6.98-5.22Z"/>
+            </svg>
+          </span>
+          <span>Sign in with Google</span>
+        </button>
+
+        <p id="auth-gate-status" class="text-[11px] text-slate-400">
+          Checking authentication status...
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Area (Hidden until signed in) -->
+  <main id="protected-app-main" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-safe">
 
     <!-- =================================================================== -->
     <!-- TAB 1: DASHBOARD                                                    -->
     <!-- =================================================================== -->
     <section id="view-dashboard" class="space-y-6">
-
-      <!-- PWA Install Banner (Shown if installable or dismissible tip) -->
-      <div id="pwa-install-banner" class="bg-gradient-to-r from-teal-700 via-teal-600 to-sage-700 rounded-2xl p-4 text-white shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-xs flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 8.25H7.5a2.25 2.25 0 00-2.25 2.25v9a2.25 2.25 0 002.25 2.25h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25H15M9 12l3 3m0 0l3-3m-3 3V2.25" /></svg>
-          </div>
-          <div>
-            <p class="text-sm font-bold">Install OT CEU Tracker on Your Phone</p>
-            <p class="text-xs text-teal-100">Add to your Home Screen for one-tap mobile logging and instant audit access.</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 self-end sm:self-center">
-          <button id="btn-trigger-install" class="px-3.5 py-1.5 rounded-xl bg-white text-teal-800 font-semibold text-xs hover:bg-teal-50 transition-colors shadow-2xs">
-            Install / Guide
-          </button>
-          <button id="btn-dismiss-banner" class="p-1.5 rounded-lg text-teal-100 hover:bg-white/10" aria-label="Dismiss">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Verified Credential & Renewal Schedule Strip -->
-      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            MN OT License #107141 (Active)
+      <!-- Verified Credential & Biennial Renewal Strip -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 px-4 py-3 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span>
+            MN OT License #107141 &bull; Active (NPI #1629768874)
           </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sage-100 text-sage-900 border border-sage-200">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            NBCOT OTR&reg; Cert #489561 (Active)
-          </span>
-          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
-            NPI #1629768874
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-sage-100 text-sage-800 border border-sage-200">
+            NBCOT OTR&reg; Cert #489561 &bull; Active
           </span>
           <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-50 text-slate-600 border border-slate-200/80">
             Initial Cert: 03/08/2023 &bull; MN Biennial Birth-Month Renewal: Nov 30
@@ -701,8 +716,8 @@
 
   </main>
 
-  <!-- Mobile Bottom Navigation Bar -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 bottom-nav-safe shadow-lg" aria-label="Mobile Navigation">
+  <!-- Mobile Bottom Navigation Bar (Hidden until signed in) -->
+  <nav id="protected-mobile-nav" class="hidden md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 bottom-nav-safe shadow-lg" aria-label="Mobile Navigation">
     <div class="grid grid-cols-2 h-16">
       <button data-tab="dashboard" class="nav-tab-mobile flex flex-col items-center justify-center gap-1 text-teal-700 font-bold">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
@@ -1323,6 +1338,12 @@ service cloud.firestore {
       const signedInPill = document.getElementById("user-signed-in-pill");
       const avatarImg = document.getElementById("user-avatar-img");
       const initialsBadge = document.getElementById("user-initials-badge");
+      const exportCsvBtn = document.getElementById("btn-export-csv");
+      const authGate = document.getElementById("auth-gate-screen");
+      const protectedMain = document.getElementById("protected-app-main");
+      const protectedMobileNav = document.getElementById("protected-mobile-nav");
+      const desktopNav = document.querySelector("header nav");
+      const gateStatus = document.getElementById("auth-gate-status");
 
       syncBadge.classList.remove("hidden");
 
@@ -1332,6 +1353,17 @@ service cloud.firestore {
         signInBtn.classList.add("hidden");
         signedInPill.classList.remove("hidden");
         signedInPill.classList.add("flex");
+        exportCsvBtn.classList.remove("hidden");
+        exportCsvBtn.classList.add("flex");
+
+        // Unlock dashboard & navigation
+        authGate.classList.add("hidden");
+        protectedMain.classList.remove("hidden");
+        protectedMobileNav.classList.remove("hidden");
+        if (desktopNav) {
+          desktopNav.classList.remove("hidden");
+          desktopNav.classList.add("md:flex");
+        }
 
         if (user.photoURL) {
           avatarImg.src = user.photoURL;
@@ -1342,60 +1374,69 @@ service cloud.firestore {
           initialsBadge.classList.remove("hidden");
         }
       } else {
-        syncBadge.className = "hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200";
-        syncText.textContent = "Local Mode";
+        syncBadge.className = "hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200";
+        syncText.textContent = "Locked";
         signInBtn.classList.remove("hidden");
         signedInPill.classList.add("hidden");
         signedInPill.classList.remove("flex");
+        exportCsvBtn.classList.add("hidden");
+        exportCsvBtn.classList.remove("flex");
+
+        // Lock dashboard & navigation behind Sign-In Gate
+        authGate.classList.remove("hidden");
+        protectedMain.classList.add("hidden");
+        protectedMobileNav.classList.add("hidden");
+        if (desktopNav) {
+          desktopNav.classList.add("hidden");
+          desktopNav.classList.remove("md:flex");
+        }
+        if (gateStatus) {
+          gateStatus.textContent = "Protected by Firebase Google Authentication";
+        }
       }
     }
 
     function loadLocalFallbackCourses() {
       try {
-        const cached = localStorage.getItem("sadie_ot_ceu_local_courses");
+        const cached = localStorage.getItem("ot_ceu_courses_v1");
         if (cached) {
           const parsed = JSON.parse(cached);
           if (Array.isArray(parsed) && parsed.length > 0) {
             state.courses = parsed;
-            renderAll();
             return;
           }
         }
       } catch (e) {
-        console.warn("Local cache read skipped:", e);
+        console.warn("Local storage read warning:", e);
       }
       state.courses = JSON.parse(JSON.stringify(INITIAL_COURSES));
-      renderAll();
     }
 
     function persistLocalFallbackCourses() {
       try {
-        localStorage.setItem("sadie_ot_ceu_local_courses", JSON.stringify(state.courses));
+        localStorage.setItem("ot_ceu_courses_v1", JSON.stringify(state.courses));
       } catch (e) {
-        console.warn("Local cache write skipped:", e);
+        console.warn("Local storage write warning:", e);
       }
     }
 
     async function initFirebaseAndData() {
       try {
-        const firebaseConfig =
+        const config =
           typeof __firebase_config !== "undefined" && __firebase_config
             ? JSON.parse(__firebase_config)
             : DEFAULT_FIREBASE_CONFIG;
 
-        if (firebaseConfig && firebaseConfig.apiKey) {
-          const app = initializeApp(firebaseConfig);
+        if (config && config.apiKey) {
+          const app = initializeApp(config);
           auth = getAuth(app);
           db = getFirestore(app);
-
           googleProvider = new GoogleAuthProvider();
           googleProvider.setCustomParameters({
             login_hint: ALLOWED_EMAIL,
             prompt: "select_account"
           });
 
-          // Load local data immediately so the dashboard renders with zero delay
-          loadLocalFallbackCourses();
           updateAuthUI(null);
 
           onAuthStateChanged(auth, async (user) => {
@@ -1410,57 +1451,55 @@ service cloud.firestore {
                 await signOut(auth);
                 state.user = null;
                 state.useCloud = false;
+                state.courses = [];
                 updateAuthUI(null);
-                loadLocalFallbackCourses();
                 showToast(`Access restricted to ${ALLOWED_EMAIL}. Signed out ${badEmail}.`, "amber");
                 return;
               }
 
               state.user = user;
               state.useCloud = true;
+              loadLocalFallbackCourses();
               updateAuthUI(user);
               await seedAndSubscribeFirestore(user.uid);
             } else {
               state.user = null;
               state.useCloud = false;
+              state.courses = [];
               updateAuthUI(null);
-              loadLocalFallbackCourses();
             }
           });
           return;
         }
       } catch (err) {
-        console.warn("Running in local mode (Firebase initialization issue):", err);
+        console.warn("Firebase initialization issue:", err);
       }
 
       updateAuthUI(null);
-      loadLocalFallbackCourses();
     }
 
     async function handleGoogleSignIn() {
       if (!auth || !googleProvider) {
-        showToast("Firebase Auth is not initialized.", "amber");
+        showToast("Firebase Auth is still initializing. Please try again.", "amber");
         return;
       }
+
       try {
         const result = await signInWithPopup(auth, googleProvider);
         const user = result.user;
         if (!isAuthorizedUser(user)) {
-          const badEmail = user?.email || "unauthorized account";
+          const badEmail = user.email || "Unknown account";
           await signOut(auth);
-          state.user = null;
-          state.useCloud = false;
-          updateAuthUI(null);
-          showToast(`Access restricted to ${ALLOWED_EMAIL}. Signed out ${badEmail}.`, "amber");
+          showToast(`Access denied for ${badEmail}. Only ${ALLOWED_EMAIL} is authorized.`, "amber");
           return;
         }
-        showToast(`Signed in as ${user.email} — syncing Firestore!`, "teal");
+        showToast(`Signed in as ${user.email}`, "teal");
       } catch (err) {
-        console.error("Google sign-in error:", err);
+        console.error("Google Sign-In error:", err);
         if (err.code === "auth/unauthorized-domain") {
-          showToast("Add your github.io domain to Firebase Authorized Domains first.", "amber");
+          showToast("Add this domain to Firebase Console → Auth → Authorized domains.", "amber");
         } else if (err.code !== "auth/popup-closed-by-user") {
-          showToast(`Sign-in failed: ${err.message}`, "amber");
+          showToast(`Sign-in error: ${err.message}`, "amber");
         }
       }
     }
@@ -1468,16 +1507,12 @@ service cloud.firestore {
     async function handleGoogleSignOut() {
       if (!auth) return;
       try {
-        if (unsubscribeCourses) {
-          unsubscribeCourses();
-          unsubscribeCourses = null;
-        }
         await signOut(auth);
         state.user = null;
         state.useCloud = false;
+        state.courses = [];
         updateAuthUI(null);
-        loadLocalFallbackCourses();
-        showToast("Signed out. Switched to Local Mode.", "slate");
+        showToast("Signed out. Dashboard locked.", "slate");
       } catch (err) {
         console.error("Sign-out error:", err);
         showToast("Error signing out.", "amber");
@@ -1485,6 +1520,7 @@ service cloud.firestore {
     }
 
     document.getElementById("btn-google-signin").addEventListener("click", handleGoogleSignIn);
+    document.getElementById("btn-gate-google-signin").addEventListener("click", handleGoogleSignIn);
     document.getElementById("btn-google-signout").addEventListener("click", handleGoogleSignOut);
 
     async function seedAndSubscribeFirestore(userId) {
@@ -2239,10 +2275,6 @@ service cloud.firestore {
     }
 
     document.getElementById("btn-open-deploy").addEventListener("click", openDeployModal);
-    document.getElementById("btn-trigger-install").addEventListener("click", openDeployModal);
-    document.getElementById("btn-dismiss-banner").addEventListener("click", () => {
-      document.getElementById("pwa-install-banner").classList.add("hidden");
-    });
     document.getElementById("btn-close-deploy").addEventListener("click", () => {
       document.getElementById("deploy-modal").classList.add("hidden");
     });
