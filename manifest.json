@@ -1,0 +1,25 @@
+{
+  "name": "OT CEU & PDU Audit Tracker \u2014 Sadie Knowlan, OTR/L",
+  "short_name": "OT CEU Tracker",
+  "description": "Minnesota OT License (24 hrs / 2.4 CEUs) & NBCOT Certification (36 PDUs) Tracker",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f7f5",
+  "theme_color": "#0d9488",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
